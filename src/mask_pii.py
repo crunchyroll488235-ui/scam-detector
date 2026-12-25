@@ -2,6 +2,7 @@
 
 The Android app must repeat these steps exactly, so the patterns use plain
 character ranges like [0-9] and avoid \\d and \\w, which differ between languages.
+Repeats have limits such as {1,63}, because open-ended ones can freeze on very long messages.
 
 Names cannot be found reliably by a pattern. A person marks them while labelling.
 
@@ -9,8 +10,11 @@ Run on one message:  python -m src.mask_pii "Call 0300 0000000 now"
 """
 import re
 import sys
+import unicodedata
 
 ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+# Invisible characters. Scammers put them inside words and numbers to hide them from filters.
+INVISIBLE = re.compile("[\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufe00-\ufe0f\ufeff]")
 
 SHORTENERS = ("bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "cutt.ly", "ow.ly", "rb.gy",
               "rebrand.ly", "shorturl.at", "t.ly", "tiny.cc", "buff.ly", "s.id")
@@ -22,17 +26,17 @@ START = r"(?<![0-9A-Za-z])"      # not in the middle of a word or number
 END = r"(?![0-9])"
 UNITS = (r"(?:lakhs?|lacs?|crores?|million|hazaa?r|rupees?|rupa(?:y|ye|ya|iya)|rupe?y|rs|pkr|pounds?|dollars?|usd|gbp"
          r"|روپے|روپیہ|روپئے|لاکھ|ہزار|کروڑ)(?![A-Za-z])")
-NUM = r"[0-9][0-9,]*(?:\.[0-9]+)?"
+NUM = r"[0-9][0-9,]{0,15}(?:\.[0-9]{1,6})?"
 
 # The order matters: a link is masked before the numbers inside it.
 RULES = [
-    ("<EMAIL>", r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"),
+    ("<EMAIL>", r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63}){1,8}"),
     ("<URL>", r"(?:(?<![A-Za-z])[A-Za-z]+://|www\.)[^\s<>\"]+"),
-    ("<URL>", rf"{START}(?:[A-Za-z0-9-]+\.)+(?:{LINK_ENDINGS})(?![A-Za-z0-9])(?:/[^\s<>\"]*)?"),
-    ("<URL>", rf"{START}(?:[A-Za-z0-9-]+\.)+[A-Za-z]{{2,12}}/[^\s<>\"]*"),
+    ("<URL>", rf"{START}(?:[A-Za-z0-9-]{{1,63}}\.){{1,8}}(?:{LINK_ENDINGS})(?![A-Za-z0-9])(?:/[^\s<>\"]*)?"),
+    ("<URL>", rf"{START}(?:[A-Za-z0-9-]{{1,63}}\.){{1,8}}[A-Za-z]{{2,12}}/[^\s<>\"]*"),
     ("<ACCOUNT>", rf"{START}PK[0-9]{{2}}[ -]?[A-Z]{{4}}(?:[ -]?[0-9]){{16}}{END}"),        # IBAN
     ("<ACCOUNT>", rf"{START}[0-9]{{4}}(?:[ -]?[0-9]{{4}}){{3}}{END}"),                       # card
-    ("<ACCOUNT>", rf"[xX*]{{2,}}[ -]?[0-9]{{2,}}{END}"),                                     # xxxx1234
+    ("<ACCOUNT>", rf"[xX*]{{2,20}}[ -]?[0-9]{{2,}}{END}"),                                     # xxxx1234
     ("<CNIC>", rf"{START}[1-9][0-9]{{4}}[ -]?[0-9]{{7}}[ -]?[0-9]{END}"),   # never starts with 0
     ("<NUMBER>", rf"{START}[0-9]{{1,3}}(?:\.[0-9]{{1,3}}){{3}}{END}"),                       # internet address
     ("<AMOUNT>", rf"(?<![A-Za-z])(?:rs|pkr|usd|gbp|₨|£|\$|€)[.:]?\s*{NUM}(?:\s*{UNITS})*(?:/-)?"),
@@ -58,8 +62,13 @@ def mask_link(match):
     return "<URL_SHORT>" if site in SHORTENERS else "<URL>"
 
 
+def standard_characters(text):
+    """Turn look-alike forms (𝐖𝐈𝐍, ＷＩＮ, ٣) into plain characters and drop invisible ones."""
+    return INVISIBLE.sub("", unicodedata.normalize("NFKC", text)).translate(ARABIC_DIGITS)
+
+
 def mask(text):
-    text = text.translate(ARABIC_DIGITS)
+    text = standard_characters(text)
     for placeholder, pattern in RULES:
         if placeholder == "<CODE>":
             text = CODE_AFTER_WORD.sub(r"\1<CODE>", text)
@@ -69,7 +78,7 @@ def mask(text):
 
 def leftovers(text):
     """Personal details that still remain. An empty list means the text looks clean."""
-    return [name for name, pattern in RULES if pattern.search(text.translate(ARABIC_DIGITS))]
+    return [name for name, pattern in RULES if pattern.search(standard_characters(text))]
 
 
 if __name__ == "__main__":

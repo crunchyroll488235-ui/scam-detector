@@ -1,4 +1,6 @@
 """All numbers, links and messages here are made up for testing."""
+import time
+
 import pytest
 
 from src.mask_pii import leftovers, mask
@@ -14,6 +16,8 @@ from src.mask_pii import leftovers, mask
     ("Office 042-00000000", "Office <PHONE>"),
     ("Text (201) 555-0100", "Text <PHONE>"),
     ("اس نمبر پر کال کریں ۰۳۰۰۰۰۰۰۰۰۰", "اس نمبر پر کال کریں <PHONE>"),
+    ("Call 0300\u200b0000\u200b000", "Call <PHONE>"),                # hidden characters inside the number
+    ("Call ０３０００００００００", "Call <PHONE>"),               # full-width digits
     # identity and bank details
     ("CNIC 11111-1111111-1 bhejein", "CNIC <CNIC> bhejein"),
     ("CNIC 1111111111111", "CNIC <CNIC>"),
@@ -64,3 +68,10 @@ def test_masking_twice_changes_nothing_and_leaves_nothing(text):
     once = mask(text)
     assert mask(once) == once
     assert leftovers(once) == []
+
+
+@pytest.mark.parametrize("piece", ["a", "1", "a.", "a-", "1 ", "1,", "ا", "code ", "*", "a@", "http://", "+1 ("])
+def test_very_long_message_does_not_freeze(piece):
+    start = time.perf_counter()
+    mask(piece * (20_000 // len(piece)))
+    assert time.perf_counter() - start < 2
