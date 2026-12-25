@@ -1,0 +1,6 @@
+test,messages,expected,language_correct,flagged_mixed
+"UCI Roman Urdu reviews and tweets, not used in training",5717,roman_urdu,0.944,0.042
+"UCI English SMS, not used in training",1527,english,0.9921,0.0098
+Smishtank English scam SMS,950,english,0.9916,0.0063
+Rizwan synthetic Roman Urdu,164,roman_urdu,1.0,0.1707
+One Roman Urdu and one English message joined,1440,mixed,,0.9222

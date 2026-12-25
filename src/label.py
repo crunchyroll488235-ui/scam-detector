@@ -15,6 +15,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from sklearn.metrics import cohen_kappa_score
 
 from src import config
+from src.language import detect
 
 LABELS = ["scam", "legitimate", "exclude"]
 CATEGORIES = ["phishing", "banking_fraud", "fake_job", "fake_prize", "info_request", "other_scam", "none"]
@@ -36,11 +37,6 @@ CATEGORY_HINTS = [
     ("phishing", r"<URL"),
     ("info_request", r"\botp\b|\bpin\b|\bcnic\b|password|\bcode\b|شناختی|کوڈ"),
 ]
-ROMAN_URDU_WORDS = set("aap ap apka aapka apki hai hain ha ho ka ki ke kay ko se main mein mai nahi nahin nai kya kia "
-                       "karein karen kar krna karna raha rahi gaya hua wala bhai yar yaar acha theek kal aaj abhi par pe "
-                       "aur ya bhi tha thi mera meri mere mujhe tum hum jaldi rupay apke apna apni kr krne krain "
-                       "krwane dia diya gya gaye han hn liye lie pr wapis bhej dain ghalti".split())
-
 COLUMNS = ["id", "message", "suggested_label", "suggested_category", "suggested_language", "ok",
            "label", "category", "language", "is_mixed", "names_to_hide", "notes"]
 WIDTHS = [17, 80, 17, 20, 21, 6, 13, 16, 13, 11, 24, 24]
@@ -50,12 +46,8 @@ CHOICES = {"ok": ["y"], "label": LABELS, "category": CATEGORIES, "language": LAN
 def suggest(row):
     """A starting guess for the labeller. It is never used as a final label by itself."""
     text = row["text"]
-    words = re.findall(r"[a-z]+", text.lower())
-    if len(re.findall(r"[\u0600-\u06FF]", text)) > len("".join(words)):
-        language = "urdu"
-    elif sum(w in ROMAN_URDU_WORDS for w in words) >= max(2, 0.2 * len(words)):
-        language = "roman_urdu"
-    else:
+    language = detect(text)[0]
+    if language == "unknown":
         language = "english"
 
     source_label = str(row["source_label"])

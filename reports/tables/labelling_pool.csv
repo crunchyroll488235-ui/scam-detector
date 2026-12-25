@@ -1,5 +1,5 @@
 messages,suggested_language,?,legitimate,scam
-real,english,337,1697,1206
-real,roman_urdu,0,3,0
-synthetic,english,0,21,0
-synthetic,roman_urdu,0,47,49
+real,english,337,1679,1201
+real,roman_urdu,0,21,5
+synthetic,english,0,15,0
+synthetic,roman_urdu,0,53,49

@@ -21,7 +21,8 @@ from src.mask_pii import mask
 ACCESS_DATE = "2026-12-25"
 VOLUNTEER_DIR = config.RAW_DIR / "volunteers"
 
-# status: "use" = real messages, "train_only" = synthetic, approved by the student for training only, "no" = rejected
+# status: "use" = real messages, "train_only" = synthetic, approved by the student for training only,
+# "language_only" = used only to tell English from Roman Urdu, "no" = rejected
 SOURCES = [
     dict(key="uci", name="UCI SMS Spam Collection", status="use", source_type="public", licence="CC BY 4.0",
          url="https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
@@ -47,6 +48,12 @@ SOURCES = [
          file="kaggle_roman-urdu-scam-sms-synthetic-dataset/roman_urdu_scam_sms.csv", text="text", label="label",
          sha256="512493e93b1c1739eebe56e4766b59e2b92049ed1afd10d9d45aad46a836b33e",
          notes="The author states that it is fully synthetic."),
+    dict(key="uci_roman_urdu", name="UCI Roman Urdu Data Set", status="language_only", source_type="public",
+         licence="CC BY 4.0", url="https://archive.ics.uci.edu/dataset/458/roman+urdu+data+set",
+         download="https://archive.ics.uci.edu/static/public/458/roman+urdu+data+set.zip", zipped=True,
+         file="uci_458/Roman Urdu DataSet.csv", text="text", label="label",
+         sha256="d9b54d3685b6ef691cb4a2cc0783fc189dcfa0560cca9afec1099b015c798c7c",
+         notes="Reviews and comments labelled by sentiment, with some English left in. Not messages, so never scam data."),
     dict(key="farha", name="Urdu Smishing Detector examples", status="no", source_type="synthetic", licence="None stated",
          url="https://github.com/muhammadfarhaiqbal/urdu-smishing-detector",
          download="https://raw.githubusercontent.com/muhammadfarhaiqbal/urdu-smishing-detector/HEAD/dataset.csv",
@@ -107,7 +114,9 @@ def fetch(source):
 
 def read(source, path):
     """Load one source as two columns: text and source_label."""
-    if source["key"] == "uci":
+    if source["key"] == "uci_roman_urdu":
+        table = pd.read_csv(path, names=["text", "label", "empty"], encoding_errors="replace")
+    elif source["key"] == "uci":
         table = pd.read_csv(path, sep="\t", names=["label", "text"], quoting=3, encoding="utf-8")
     elif path.suffix == ".xlsx":
         table = pd.read_excel(path)
@@ -166,7 +175,7 @@ def main():
                           urdu_script_rows=int((table["text"].map(script) == "urdu_script").sum()),
                           chatbot_leftovers=int(table["text"].str.contains(
                               r"unique variations of|as an AI language", case=False).sum())))
-        if source["status"] != "no":
+        if source["status"] in ("use", "train_only"):
             collected.append(table.assign(source=source["key"], source_type=source["source_type"], channel="sms"))
 
     volunteers = read_volunteers()
