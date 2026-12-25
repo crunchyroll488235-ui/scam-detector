@@ -19,7 +19,7 @@ fun View.padForSystemBars() {
 }
 
 /** Shows a message in the direction and font style of its own script, whatever the app language is. */
-fun TextView.showMessage(message: String) {
+fun TextView.showMessage(message: CharSequence) {
     val urduScript = message.any { it in '\u0600'..'\u06FF' }
     textLocale = if (urduScript) Locale.forLanguageTag("ur") else Locale.ENGLISH
     textDirection = View.TEXT_DIRECTION_FIRST_STRONG

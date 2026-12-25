@@ -8,8 +8,8 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.tayyab.scamdetector.R
-import com.tayyab.scamdetector.data.HistoryItem
 import com.tayyab.scamdetector.databinding.FragmentResultBinding
+import com.tayyab.scamdetector.databinding.ItemSignBinding
 
 /** Shows a new result, or an old one opened from the history. */
 class ResultFragment : Fragment(R.layout.fragment_result) {
@@ -18,13 +18,14 @@ class ResultFragment : Fragment(R.layout.fragment_result) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val views = FragmentResultBinding.bind(view)
-        model.current.observe(viewLifecycleOwner) { item ->
+        model.current.observe(viewLifecycleOwner) { result ->
             // Empty after Android closed the app in the background: go back to Home.
-            if (item == null) view.post { findNavController().navigateUp() } else show(views, item)
+            if (result == null) view.post { findNavController().navigateUp() } else show(views, result)
         }
     }
 
-    private fun show(views: FragmentResultBinding, item: HistoryItem) {
+    private fun show(views: FragmentResultBinding, result: ShownResult) {
+        val item = result.item
         val style = VerdictStyle.of(item.verdict)
         val color = requireContext().getColor(style.color)
         views.icon.setImageResource(style.icon)
@@ -33,7 +34,14 @@ class ResultFragment : Fragment(R.layout.fragment_result) {
         views.verdict.setTextColor(color)
         views.verdictCard.strokeColor = color
         views.explanation.setText(style.explanation)
-        views.message.showMessage(item.text)
+        views.message.showMessage(SignText.highlight(requireContext(), item.text, result.signs))
+        views.signs.removeAllViews()
+        for (line in SignText.lines(requireContext(), result.signs)) {
+            val row = ItemSignBinding.inflate(layoutInflater, views.signs, true)
+            row.title.text = line.title
+            row.reason.text = line.reason
+        }
+        views.noSigns.isVisible = result.signs.isEmpty()
         views.delete.isVisible = item.id != 0L
         views.notSaved.isVisible = item.id == 0L
         views.delete.setOnClickListener {

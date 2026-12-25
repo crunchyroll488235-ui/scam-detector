@@ -13,4 +13,5 @@
     <color name="verdict_legitimate">#8BD8A4</color>
     <color name="verdict_unsure">#FFC46B</color>
     <color name="verdict_no_model">#B4C4D6</color>
+    <color name="sign_mark">#5C4200</color>
 </resources>

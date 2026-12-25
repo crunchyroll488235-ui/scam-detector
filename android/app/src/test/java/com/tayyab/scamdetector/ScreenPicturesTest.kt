@@ -44,7 +44,8 @@ class ScreenPicturesTest {
                 val go = (screen.supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment).navController
                 waitUntil("recent") { (screen.findViewById<androidx.recyclerview.widget.RecyclerView>(R.id.recent)?.childCount ?: 0) == 2 }
                 save(screen, "$style-home")
-                screen.findViewById<android.widget.EditText>(R.id.input).setText("Dear customer آپ کا کارڈ بند ہو گیا ہے 🎁")
+                screen.findViewById<android.widget.EditText>(R.id.input).setText(if (style == "urdu") "مبارک ہو! آپ کا انعام نکلا ہے۔ فوراً اپنا شناختی کارڈ نمبر بھیجیں ورنہ اکاؤنٹ بند ہو جائے گا"
+                    else "Mubarak ho! Aap ka inaam nikla hai. Foran apna OTP bhej dein: bit.ly/abc")
                 screen.findViewById<View>(R.id.check).performClick()
                 waitUntil("result") { screen.findViewById<View>(R.id.explanation)?.width ?: 0 > 0 }
                 save(screen, "$style-result")

@@ -73,6 +73,18 @@ class MainFlowTest {
         waitUntil("message in History") { rows(R.id.list) == 1 }
     }
 
+    @Test fun `warning signs are listed but do not become a verdict`() = open {
+        checkAndWait("Apna OTP foran bhejein bit.ly/abc")
+        assertEquals(3, find<android.view.ViewGroup>(R.id.signs)!!.childCount)
+        assertFalse(find<TextView>(R.id.no_signs)!!.isShown)
+        assertEquals(app.getString(R.string.verdict_no_model), find<TextView>(R.id.verdict)!!.text)
+
+        screen.onBackPressedDispatcher.onBackPressed()
+        waitUntil("home") { find<EditText>(R.id.input) != null }
+        checkAndWait("Kal class hai")
+        assertTrue(find<TextView>(R.id.no_signs)!!.isShown)
+    }
+
     @Test fun `bad input is explained and not saved`() = open {
         check("")
         assertEquals(app.getString(R.string.error_empty), error())

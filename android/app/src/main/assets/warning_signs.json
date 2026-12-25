@@ -1,0 +1,130 @@
+{
+  "how_to_read": [
+    "Each sign has phrases in three languages. A message shows the sign if any phrase is found.",
+    "(a|b) means a or b. Put longer choices first. A question mark means the part before it is optional.",
+    "A space means any gap between words. ... means up to 60 characters in the same sentence.",
+    "unless: ignore the match when one of these phrases is in the same sentence.",
+    "Both the app and src/warning_signs.py read this file."
+  ],
+  "signs": [
+    {
+      "id": "short_link",
+      "raw": ["(?:https?://)?(?:www\\.)?(?<![a-z0-9.-])(?:bit\\.ly|tinyurl\\.com|t\\.co|goo\\.gl|is\\.gd|cutt\\.ly|ow\\.ly|rb\\.gy|rebrand\\.ly|shorturl\\.at|t\\.ly|tiny\\.cc|buff\\.ly|s\\.id)/[^ \\t\\r\\n<>\"]{0,200}"]
+    },
+    {
+      "id": "link",
+      "raw": [
+        "(?:(?<![a-z])[a-z]{2,20}://|(?<![a-z0-9])www\\.)[^ \\t\\r\\n<>\"]{1,300}",
+        "(?<![a-z0-9.@-])(?:[a-z0-9-]{1,63}\\.){1,6}(?:com|net|org|pk|info|top|xyz|online|site|shop|link|club|vip|uk|biz|app|live)(?![a-z0-9])(?:/[^ \\t\\r\\n<>\"]{0,300})?",
+        "(?<![a-z0-9.@-])(?:[a-z0-9-]{1,63}\\.){1,6}[a-z]{2,12}/[^ \\t\\r\\n<>\"]{1,300}"
+      ]
+    },
+    {
+      "id": "asks_secret",
+      "english": [
+        "(send|share|tell|give|forward|provide|confirm|enter|verify|submit|reply with|text) ... (otp|pin|pin code|password|cnic|cvv|card number|card details|account number|bank details|verification code|security code|the code|id card number)",
+        "(otp|pin|password|cnic|verification code|security code) ... (send|share|forward) (it|this|to|us|me)"
+      ],
+      "roman_urdu": [
+        "(otp|pin|pin code|code|password|cnic|shanakhti card|card number|account number|id card) ... (bhej dein|bhej den|bhej do|bhej|bhejo|bhejen|bhejein|bhejain|bata dein|bata den|bata|batao|batayen|batayein|bataen|batain|dain|likh kar|likhein)",
+        "(otp|pin|pin code|code|password|cnic|shanakhti card|card number|account number|id card) ... (send|share|sms|confirm|verify) (kar|kr|karo|kro|karen|karein|kren|krein|krin|krain)"
+      ],
+      "urdu": [
+        "(او ٹی پی|پن|پن کوڈ|کوڈ|پاس ورڈ|شناختی کارڈ|شناختی کارڈ نمبر|کارڈ نمبر|اکاؤنٹ نمبر) ... (بھیجیں|بھیجو|بھیج دیں|بھیج دو|بتائیں|بتا دیں|بتاؤ|شیئر کریں|ارسال کریں|درج کریں|فراہم کریں)"
+      ],
+      "unless": [
+        "(do not|dont|never|not to|avoid) ... (share|send|tell|give|disclose|provide|forward|enter)",
+        "(kisi ko|kisi se|kabhi) ... (na|nah|mat|nahi|nahin)",
+        "(share|send) (na|mat) (kar|kr|karo|karen|karein|kren|krein)",
+        "(na|mat) (batayen|batayein|bataen|batao|bhejen|bhejein|dein|den|do)",
+        "(کسی کو|کسی سے|کبھی) ... (نہ|مت|نہیں)",
+        "(نہ|مت) (بتائیں|بھیجیں|دیں|کریں)"
+      ]
+    },
+    {
+      "id": "threat",
+      "english": [
+        "(account|card|sim|number|wallet|service|profile|id) ... (blocked|suspended|locked|deactivated|disabled|frozen|restricted|terminated|closed)",
+        "(legal action|arrest warrant|police case|court notice)"
+      ],
+      "roman_urdu": [
+        "(account|acount|acc|card|sim|number|wallet|id) ... (hack|block|band|suspend|freeze|deactivate) (ho|hogaya|hogya|hojaye|hojae|kar|kr|kardia|krdia|karwa)",
+        "warna ... (band|block|jurmana|karwai|karwayi)",
+        "(qanooni karwai|qanuni karwai|legal karwai|jurmana)"
+      ],
+      "urdu": [
+        "(اکاؤنٹ|کارڈ|سم|نمبر|والٹ) ... (بند|بلاک|معطل|منجمد)",
+        "(قانونی کارروائی|جرمانہ)"
+      ]
+    },
+    {
+      "id": "urgent",
+      "english": [
+        "(urgent|urgently|immediately|immediate action|act now|last chance|final notice|final warning|expires (today|tonight|soon)|within [0-9]+ (hour|hours|hrs|minutes|mins))"
+      ],
+      "roman_urdu": [
+        "(foran|fauran|fori|fouran|fori tor)",
+        "abhi (call|rabta|click|bhej|bhejen|bhejein|send|apply)",
+        "(aaj hi|aj hi|aakhri mauqa|akhri moqa|akhri mauka|aakhri moqa)",
+        "[0-9]+ (ghante|ghanton|ghantay|minute|mint) (mein|main|me|ke andar|k andar)"
+      ],
+      "urdu": [
+        "(فوراً|فورا|فوری|آج ہی|آخری موقع|جلد از جلد)",
+        "ابھی (کال|رابطہ|کلک|بھیجیں)",
+        "[0-9]+ (گھنٹے|گھنٹوں|منٹ) (میں|کے اندر)"
+      ]
+    },
+    {
+      "id": "prize",
+      "english": [
+        "(you|u|you have|youve|you are|your number|your mobile) ... (won|winner|awarded|selected to receive|chosen to receive)",
+        "(claim|collect) (your|ur|the) (free )?(prize|reward|gift|award|cash|bonus)",
+        "(await|awaits|awaiting|waiting for) (collection|claim)",
+        "(lottery|lucky draw|prize draw|cash prize|free gift card|jackpot)"
+      ],
+      "roman_urdu": [
+        "(inaam|inam|enaam|inaami|lottery|qura andazi|qurandazi|lucky draw)",
+        "(jeeto pakistan|inaam ghar|inam ghar)",
+        "(benazir|bisp|ehsaas|kafalat) ... (raqam|rupay|rupees|rs|qist|paise|paisay|imdad|mubarak|approve)"
+      ],
+      "urdu": [
+        "(انعام|انعامی|لاٹری|قرعہ اندازی|لکی ڈرا|جیتو پاکستان)",
+        "(بینظیر|بے نظیر|احساس پروگرام) ... (رقم|روپے|قسط|امداد|مبارک)"
+      ]
+    },
+    {
+      "id": "pay_first",
+      "english": [
+        "(registration|processing|activation|delivery|customs|transfer|verification|advance|clearance|release) (fee|fees|charges|charge|payment|tax|duty)",
+        "(pay|send|deposit|transfer) ... to (receive|claim|release|unlock|get)"
+      ],
+      "roman_urdu": [
+        "(registration|processing|advance|tax|file|delivery|token) (fee|fees|charges|raqam|payment) ... (jama|bhej|bhejen|bhejein|ada|send|dein|pay)",
+        "(ghalti|galti|ghalat|galat|mistakenly) ... (wapas|wapis|vapas|vapis|return)",
+        "pehle ... (fee|fees|raqam|paise|paisay|advance) ... (jama|bhej|bhejen|bhejein|ada|send|dein)"
+      ],
+      "urdu": [
+        "(رجسٹریشن|پروسیسنگ|ایڈوانس|ٹیکس|فائل) (فیس|رقم|چارجز)",
+        "(غلطی|غلط) ... (واپس|واپسی)",
+        "(فیس|ایڈوانس) ... (جمع|ادا|بھیجیں|بھیج دیں)"
+      ]
+    },
+    {
+      "id": "easy_money",
+      "english": [
+        "(earn|make|income|salary) ... (daily|per day|a day|weekly|per week|per hour|from home)",
+        "(work from home|part time job|online job|no experience (needed|required)|double your money|guaranteed (profit|return|returns|income))"
+      ],
+      "roman_urdu": [
+        "(ghar bethe|ghar baithe|ghar se) ... (kama|kamaen|kamayen|kamayein|kamao|kaam|job|paise)",
+        "(rozana|daily) ... (kama|kamaen|kamayen|kamayein|kamao|kamai)",
+        "(paise|raqam|investment) (double|dugna|dugni)"
+      ],
+      "urdu": [
+        "گھر بیٹھے ... (کمائیں|کمائی|کام|نوکری|ملازمت)",
+        "(روزانہ|یومیہ) ... (کمائیں|کمائی)",
+        "(رقم|پیسے) (دگنی|دگنے|ڈبل)"
+      ]
+    }
+  ]
+}

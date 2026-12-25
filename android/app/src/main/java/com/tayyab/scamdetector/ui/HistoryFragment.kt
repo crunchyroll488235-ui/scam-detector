@@ -7,6 +7,7 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
@@ -22,7 +23,7 @@ class HistoryFragment : Fragment(R.layout.fragment_history) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val views = FragmentHistoryBinding.bind(view)
-        val adapter = HistoryAdapter { check.open(it); findNavController().navigate(R.id.resultFragment) }
+        val adapter = HistoryAdapter { check.open(it) { openResult() } }
         views.list.adapter = adapter
 
         model.items.observe(viewLifecycleOwner) {
@@ -51,6 +52,12 @@ class HistoryFragment : Fragment(R.layout.fragment_history) {
                 .show()
         }
         swipeToDelete(view, adapter).attachToRecyclerView(views.list)
+    }
+
+    private fun openResult() {
+        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
+        val navigation = findNavController()
+        if (navigation.currentDestination?.id == R.id.historyFragment) navigation.navigate(R.id.resultFragment)
     }
 
     /** Swiping is a shortcut. The Result screen has a Delete button that also works with TalkBack. */

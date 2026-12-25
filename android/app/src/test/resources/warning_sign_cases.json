@@ -1,0 +1,59 @@
+[
+  {"text": "Your parcel is held, visit bit.ly/abc today", "signs": {"short_link": ["bit.ly/abc"]}},
+  {"text": "Visit https://example.com/pay?x=1 now", "signs": {"link": ["https://example.com/pay?x=1"]}},
+  {"text": "See example.pk", "signs": {"link": ["example.pk"]}},
+  {"text": "Mail me at a@example.com", "signs": {}},
+  {"text": "I am home.in the evening we talk", "signs": {}},
+
+  {"text": "Please send me the OTP", "signs": {"asks_secret": ["send me the OTP"]}},
+  {"text": "Reply with your CNIC and PIN code", "signs": {"asks_secret": ["Reply with your CNIC"]}},
+  {"text": "Apna OTP bhej dein", "signs": {"asks_secret": ["OTP bhej dein"]}},
+  {"text": "Apna pin code share krein", "signs": {"asks_secret": ["pin code share krein"]}},
+  {"text": "اپنا شناختی کارڈ نمبر بھیجیں", "signs": {"asks_secret": ["شناختی کارڈ نمبر بھیجیں"]}},
+  {"text": "اپنا او ٹی پی بتائیں", "signs": {"asks_secret": ["او ٹی پی بتائیں"]}},
+
+  {"text": "Your OTP is 1234. Do not share this OTP with anyone", "signs": {}},
+  {"text": "Never tell anyone your PIN", "signs": {}},
+  {"text": "Apna OTP kisi ko na batayen", "signs": {}},
+  {"text": "اپنا کوڈ کسی کو نہ بتائیں", "signs": {}},
+  {"text": "Do not worry. Send the OTP to me", "signs": {"asks_secret": ["Send the OTP"]}},
+
+  {"text": "Your account has been suspended", "signs": {"threat": ["account has been suspended"]}},
+  {"text": "Aap ka account block ho gaya hai", "signs": {"threat": ["account block ho"]}},
+  {"text": "آپ کا اے ٹی ایم کارڈ بند ہو گیا ہے", "signs": {"threat": ["کارڈ بند"]}},
+  {"text": "Reply فوراً", "signs": {"urgent": ["فوراً"]}},
+  {"text": "آپ كا اكاؤنٹ مُعطَّل ہے", "signs": {"threat": ["اكاؤنٹ مُعطَّل"]}},
+
+  {"text": "URGENT reply needed", "signs": {"urgent": ["URGENT"]}},
+  {"text": "Call within 24 hours", "signs": {"urgent": ["within 24 hours"]}},
+  {"text": "Foran rabta karein", "signs": {"urgent": ["Foran"]}},
+  {"text": "فوراً رابطہ کریں", "signs": {"urgent": ["فوراً"]}},
+  {"text": "۲۴ گھنٹے میں جواب دیں", "signs": {"urgent": ["۲۴ گھنٹے میں"]}},
+
+  {"text": "Congratulations! You have won a car", "signs": {"prize": ["You have won"]}},
+  {"text": "Aap ka inaam nikla hai", "signs": {"prize": ["inaam"]}},
+  {"text": "آپ کی لاٹری نکلی ہے", "signs": {"prize": ["لاٹری"]}},
+  {"text": "Eid mubarak ho", "signs": {}},
+  {"text": "Congratulations on your wedding", "signs": {}},
+  {"text": "شادی مبارک ہو", "signs": {}},
+
+  {"text": "Pay the registration fee", "signs": {"pay_first": ["registration fee"]}},
+  {"text": "Bhai ghalti se paise aa gaye, wapis bhej dein", "signs": {"pay_first": ["ghalti se paise aa gaye, wapis"]}},
+  {"text": "پہلے رجسٹریشن فیس دیں", "signs": {"pay_first": ["رجسٹریشن فیس"]}},
+
+  {"text": "Earn Rs 5000 daily", "signs": {"easy_money": ["Earn Rs 5000 daily"]}},
+  {"text": "Ghar bethe paise kamayein", "signs": {"easy_money": ["Ghar bethe paise"]}},
+  {"text": "گھر بیٹھے پیسے کمائیں", "signs": {"easy_money": ["گھر بیٹھے پیسے کمائیں"]}},
+
+  {"text": "Send your O\u200bTP", "signs": {"asks_secret": ["Send your O\u200bTP"]}},
+  {"text": "𝐘𝐎𝐔 𝐖𝐎𝐍 a phone", "signs": {"prize": ["𝐘𝐎𝐔 𝐖𝐎𝐍"]}},
+  {"text": "🎁🎁 You have won 🎁", "signs": {"prize": ["You have won"]}},
+  {"text": "Mubarak ho! Aap ka inaam nikla hai. Foran apna OTP bhejein warna account band ho jaye ga: bit.ly/abc",
+   "signs": {"prize": ["inaam"], "urgent": ["Foran"], "asks_secret": ["OTP bhejein"], "threat": ["warna account band", "account band ho"], "short_link": ["bit.ly/abc"]}},
+
+  {"text": "Kal class nau baje hai, jaldi aana", "signs": {}},
+  {"text": "Meeting is at 10, please bring your report", "signs": {}},
+  {"text": "کل اسکول میں والدین کی میٹنگ ہے", "signs": {}},
+  {"text": "", "signs": {}},
+  {"text": "🎁🎁", "signs": {}}
+]

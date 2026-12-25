@@ -35,14 +35,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             }
         }
         views.check.setOnClickListener {
-            val problem = model.check(views.input.text.toString()) {
-                // The user may have left this screen while the check was running.
-                if (this.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) openResult()
-            }
+            val problem = model.check(views.input.text.toString()) { openResult() }
             views.inputLayout.error = problem?.let { getString(explain(it), InputCheck.MAX_LENGTH) }
         }
 
-        val adapter = HistoryAdapter { model.open(it); openResult() }
+        val adapter = HistoryAdapter { model.open(it) { openResult() } }
         views.recent.adapter = adapter
         model.recent.observe(viewLifecycleOwner) {
             adapter.submitList(it)
@@ -57,6 +54,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     }
 
     private fun openResult() {
+        // The user may have left this screen while the check was running.
+        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
         val navigation = findNavController()
         if (navigation.currentDestination?.id == R.id.homeFragment) navigation.navigate(R.id.resultFragment)
     }

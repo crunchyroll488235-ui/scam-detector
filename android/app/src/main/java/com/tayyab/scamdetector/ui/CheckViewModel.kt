@@ -11,17 +11,26 @@ import com.tayyab.scamdetector.ScamDetectorApp
 import com.tayyab.scamdetector.analysis.InputCheck
 import com.tayyab.scamdetector.analysis.InputProblem
 import com.tayyab.scamdetector.analysis.MessageAnalyzer
+import com.tayyab.scamdetector.analysis.SignMatch
+import com.tayyab.scamdetector.analysis.WarningSigns
 import com.tayyab.scamdetector.data.HistoryItem
 import com.tayyab.scamdetector.data.HistoryRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/** What the Result screen shows. The signs are found again each time, so they are not stored. */
+data class ShownResult(val item: HistoryItem, val signs: List<SignMatch>)
+
 /** Shared by the Home, History and Result screens. It survives screen rotation. */
-class CheckViewModel(private val history: HistoryRepository, private val analyzer: MessageAnalyzer) : ViewModel() {
-    private val shown = MutableLiveData<HistoryItem?>(null)
+class CheckViewModel(
+    private val history: HistoryRepository,
+    private val analyzer: MessageAnalyzer,
+    private val warningSigns: WarningSigns,
+) : ViewModel() {
+    private val shown = MutableLiveData<ShownResult?>(null)
     /** The message on the Result screen. */
-    val current: LiveData<HistoryItem?> = shown
+    val current: LiveData<ShownResult?> = shown
     val recent = history.recent(3)
 
     /** Returns the problem with the text, or null when the check has started. */
@@ -30,19 +39,28 @@ class CheckViewModel(private val history: HistoryRepository, private val analyze
         viewModelScope.launch {
             // Analysis can be slow, so it runs away from the thread that draws the screen.
             val result = withContext(Dispatchers.Default) { analyzer.analyze(text) }
-            shown.value = history.saveIfAllowed(
+            val saved = history.saveIfAllowed(
                 HistoryItem(
                     text = text, verdict = result.verdict, confidence = result.confidence,
                     category = result.category, language = result.language, checkedAt = System.currentTimeMillis(),
                 )
             )
+            show(saved)
             onDone()
         }
         return null
     }
 
-    fun open(item: HistoryItem) {
-        shown.value = item
+    fun open(item: HistoryItem, onDone: () -> Unit) {
+        viewModelScope.launch {
+            show(item)
+            onDone()
+        }
+    }
+
+    private suspend fun show(item: HistoryItem) {
+        val signs = withContext(Dispatchers.Default) { warningSigns.find(item.text) }
+        shown.value = ShownResult(item, signs)
     }
 
     companion object {
@@ -50,7 +68,7 @@ class CheckViewModel(private val history: HistoryRepository, private val analyze
         val Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as ScamDetectorApp
-                CheckViewModel(app.history, app.analyzer)
+                CheckViewModel(app.history, app.analyzer, app.warningSigns)
             }
         }
     }
