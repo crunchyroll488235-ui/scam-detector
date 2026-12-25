@@ -17,12 +17,13 @@ Level = how likely it is and how much it would hurt the project.
 | 11 | **Leaking personal information.** Volunteers may share messages with names, CNICs or account numbers. | High | Raw and interim data are git-ignored (tested). Mask before labelling where possible, then check a sample by hand. Collect consent. |
 | 12 | **Labelling takes a long time.** At 10 seconds a message, confirming 10,000 labels is about 28 hours. | High | Suggest labels automatically, confirm near-duplicate groups together, and spread the work. |
 | 13 | **Test groups too small to trust.** With about 105 scam messages in a test group, a recall of 90% is only known to within about 6 points. With 30, about 11 points. | Medium | Aim for at least 700 real scam and 700 real legitimate messages per language (15% of 700 is 105). Report sample sizes and confidence intervals. |
-| 14 | **Old, foreign English data.** The UCI collection is from 2011 or earlier and is not Pakistani, so the model may learn old British prize messages. | Medium | Add recent Pakistani English messages and report results by source. |
+| 14 | **Old, foreign English data.** The UCI SMS Spam Collection has 5,574 messages, created in 2011. Its page names a UK complaints forum and Singapore students as sources, not Pakistan, so the model may learn old British prize messages. | Medium | Add recent Pakistani English messages and report results by source. |
 | 15 | **Losing work.** This session runs on a temporary cloud machine that is deleted after inactivity. | High | Put the repository in a private GitHub repository. Until then, keep the zip file from each phase. |
 | 16 | **No emulator here.** This machine has no hardware virtualization, so the emulator and real-phone tests must run on the student's computer. | Medium | Run unit tests here. Give exact steps for the rest, and mark them "not verified" until the student reports back. |
 
-Sources for risks 1, 2, 9 and 10 (opened or searched 25 December 2026):
-- https://huggingface.co/datasets/hamza-amin/urdu-spam-dataset (search result only, not opened)
+Sources for risks 1, 2, 9, 10 and 14 (opened or searched 25 December 2026):
+- https://huggingface.co/datasets/hamza-amin/urdu-spam-dataset (dataset card read)
+- https://archive.ics.uci.edu/dataset/228/sms+spam+collection (read)
 - https://androidauthority.com/android-15-restricted-settings-sideloading-3481098 (search result only)
 - https://developer.android.com/reference/android/Manifest.permission (partly read)
 - https://developer.android.com/developer-verification and its FAQ and limited-distribution guides (read)
