@@ -66,3 +66,5 @@ The last line of the output should say `passed`, with no failures.
 2. Choose **Open** and pick the `android` folder, not the whole project. The first sync downloads libraries and takes a while.
 3. Choose your phone or emulator at the top, then press **Run**.
 4. Go through `docs/app_test_sheet.md`.
+
+If Android says "App not installed", remove the older test app first. An APK file sent to you and an app run from Android Studio are signed differently, so one cannot replace the other. Removing the app deletes its history.

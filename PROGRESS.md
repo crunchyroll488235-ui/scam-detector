@@ -14,8 +14,9 @@ Last updated: 25 December 2026
 
 - Phase 2, started early with the student's approval: `src/preprocess.py`, `src/language.py`, tests, `notebooks/02_preprocessing.ipynb`
 
-- Phase 5, started early with the student's approval: Home, Result, History, Settings and onboarding in `android/`, in English and Urdu, with 30 tests. There is no model yet, so results say "Not checked yet"
+- Phase 5, started early with the student's approval: Home, Result, History, Settings and onboarding in `android/`, in English and Urdu, with 34 tests. There is no model yet, so results say "Not checked yet"
 - Warning signs in three languages (`WarningSigns.kt`, `src/warning_signs.py`), identical in Kotlin and Python on 6,685 messages
+- Masking, cleaning and language detection in the app, identical to Python on 30,193 texts (one check also used 3,004 public Urdu-script texts that are not part of the project)
 
 ### Next
 - Student: volunteer form, author emails, labelling, second labeller
@@ -26,4 +27,4 @@ Last updated: 25 December 2026
 - Real messages: 700 scam and 700 legitimate in each of Urdu and Roman Urdu. There are none yet
 - Answer to Q5 in `docs/decisions.md`
 - Finished sheets go in `data/interim/labelling/done/`. That folder is not in Git, so the student must keep copies
-- Phone test of the app screens: `docs/app_test_sheet.md`
+- Phone test of the app screens: `docs/app_test_sheet.md`. Kotlin and Python were compared on a computer only. Phones use another regex engine, so repeat the comparison on a phone in Phase 4

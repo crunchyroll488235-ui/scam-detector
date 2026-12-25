@@ -49,5 +49,6 @@ The proposal is the scope contract. Ask before adding or dropping anything.
 - App, inside `android/`: `./gradlew testDebugUnitTest lintDebug assembleDebug`. Needs the Android SDK (`ANDROID_HOME` or `local.properties`). `ScreenPicturesTest` draws the screens to `android/app/build/screens/`; these are not phone screenshots
 - Dataset stages, in order: `python -m src.collect`, `python -m src.dedupe`, `python -m src.label make`, then people label, then `python -m src.label read`, `python -m src.build_dataset`
 - Language detection: `python -m src.language` (after `dedupe`)
+- After changing masking, cleaning or language code: `python -m src.export`, then the app tests. It copies the rules to the app and prepares the Kotlin and Python comparison
 - Warning signs: `python -m src.warning_signs` (after `dedupe`). Then the app's `WarningSignsTest` also compares Kotlin with Python on all messages
 - Second labeller: `python -m src.label second`, then `python -m src.label kappa`

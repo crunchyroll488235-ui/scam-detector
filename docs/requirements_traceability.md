@@ -53,7 +53,7 @@ Status values: **Not started**, **In progress**, **Met** (with a link to the evi
 |---|---|---|---|---|
 | R28 | Check a message by typing or pasting it | Obj 3, 5.7 | Phase 5: Home screen, `MainFlowTest` | In progress. Works, phone test needed |
 | R29 | Show Scam or Legitimate | 5.7, Out 5 | Phase 5: Result screen | In progress. Waits for the model |
-| R30 | Support English, Urdu and Roman Urdu messages | 5.7 | Phase 5: Result screen, parity tests | Not started |
+| R30 | Support English, Urdu and Roman Urdu messages | 5.7 | Phase 5: `LanguageDetector.kt`, Result screen, `LanguageTest` | In progress. Language is shown. Scam detection waits for the model |
 | R31 | Show the scam category | 5.7 | Phase 5: Result screen | Not started |
 | R32 | Show suspicious indicators | Obj 3, 5.7 | Phase 5: `warning_signs.json`, `WarningSigns.kt`, `reports/tables/warning_signs.csv` | In progress. Works, needs testing on real Urdu and Roman Urdu messages |
 | R33 | Scam warnings and warning notifications | Obj 3, 5.7, Out 5 | Phase 5: Result screen, notification | Not started |

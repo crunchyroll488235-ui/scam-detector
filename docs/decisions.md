@@ -48,6 +48,9 @@ One line each: what was decided and why.
 | D42 | 5 | Rules were tuned on messages with an odd last digit in their id and measured on the rest | Keeps the reported rates honest. The Phase 3 baseline must still be described as written after reading part of the data |
 | D43 | 5 | Signs appear under "Things to notice" and never change the result | The brief says they must not override the model |
 | D44 | 5 | Signs are found again each time a message is opened, not stored | Old messages benefit from better rules, and less is kept on the phone |
+| D45 | 4 | Python exports its masking and cleaning patterns to the app (`src/export.py`) | Nothing is typed twice, and a test fails if the app's copy is out of date |
+| D46 | 2 | Language scores are whole numbers | Python and Kotlin add decimals slightly differently, which gave 1 different answer in 30,193 texts |
+| D47 | 5 | History database version 2 stores the mixed-language flag, with an automatic upgrade | Messages saved by the first test app are kept |
 
 ## Waiting for the student's answer
 

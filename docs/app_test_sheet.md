@@ -14,6 +14,7 @@ Write the result in the last two columns.
 | 5 | Copy an Urdu message in WhatsApp, press **Paste**, then **Check** | "Not checked yet". The Urdu text reads right to left and is easy to read | | |
 | 5a | Check this invented message: `Mubarak ho! Aap ka inaam nikla hai. Foran apna OTP bhej dein: bit.ly/abc` | Four parts highlighted, and four "Things to notice". The result still says "Not checked yet" | | |
 | 5b | Check a few real scam messages you have received, in Urdu and Roman Urdu | Note any obvious warning sign the app missed, or marked wrongly | | |
+| 5c | Check one message each in English, Urdu, Roman Urdu, and one that mixes two languages | The right language under each message | | |
 | 6 | Turn the phone sideways on the result screen | The same message stays on screen | | |
 | 7 | Open **History**, search for a word, then clear the search | Only matching messages, then all of them | | |
 | 8 | Swipe a message away, then press **Undo** | It disappears, then comes back | | |
