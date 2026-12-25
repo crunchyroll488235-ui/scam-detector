@@ -3,6 +3,7 @@
 Urdu script is found by its letters. English and Roman Urdu share an alphabet, so each word is cut into
 pieces of 2 and 3 letters. Pieces such as "aa" and "hai" point to Roman Urdu, "th" and "ing" to English.
 Every piece has a score learned from real text: above zero means Roman Urdu, below zero means English.
+Scores are whole numbers, because decimals add up slightly differently in Python and Kotlin.
 
 Train and test:  python -m src.language
 Writes           models/language_pieces.json, reports/tables/language_detection.csv
@@ -39,9 +40,8 @@ def load_scores():
 
 
 def score(words, scores):
-    """Average score of all pieces. Above zero means Roman Urdu."""
-    values = [scores.get(p, 0) for w in words for p in pieces(w)]
-    return sum(values) / len(values) if values else 0
+    """Total score of all pieces. Above zero means Roman Urdu."""
+    return sum(scores.get(p, 0) for w in words for p in pieces(w))
 
 
 def longest_run(flags):
@@ -82,7 +82,7 @@ def learn(roman, english):
             scores[piece] = math.log((in_roman[piece] + 1) / (len(roman) + 2)) - math.log(
                 (in_english[piece] + 1) / (len(english) + 2))
     strongest = sorted(scores, key=lambda p: (-abs(scores[p]) * math.sqrt(in_roman[p] + in_english[p]), p))
-    return {p: round(scores[p], 3) for p in sorted(strongest[:PIECES])}
+    return {p: round(scores[p] * 1000) for p in sorted(strongest[:PIECES])}
 
 
 def latin_words(text):

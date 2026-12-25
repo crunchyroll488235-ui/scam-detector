@@ -11,8 +11,8 @@ android {
         applicationId = "com.tayyab.scamdetector"
         minSdk = 24        // Android 7
         targetSdk = 36     // Android 16, which Google Play has required since 31 August 2026
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
     }
     buildFeatures { viewBinding = true; buildConfig = true }
     androidResources {

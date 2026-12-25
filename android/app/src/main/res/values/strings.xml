@@ -29,6 +29,12 @@
     <string name="verdict_no_model">Not checked yet</string>
     <string name="verdict_no_model_text">This test version has no scam model, so it cannot judge messages.</string>
     <string name="your_message">Your message</string>
+    <string name="language_found">Language: %1$s</string>
+    <string name="language_mixed">Language: %1$s, mixed with another language</string>
+    <string name="language_unknown">Language not recognised. The app knows English, Urdu and Roman Urdu.</string>
+    <string name="language_english">English</string>
+    <string name="language_urdu">Urdu</string>
+    <string name="language_roman_urdu">Roman Urdu</string>
     <string name="signs_title">Things to notice</string>
     <string name="signs_none">No common warning signs found. That does not mean the message is safe.</string>
     <string name="sign_short_link">Shortened link</string>

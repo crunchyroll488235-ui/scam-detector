@@ -42,7 +42,8 @@ class CheckViewModel(
             val saved = history.saveIfAllowed(
                 HistoryItem(
                     text = text, verdict = result.verdict, confidence = result.confidence,
-                    category = result.category, language = result.language, checkedAt = System.currentTimeMillis(),
+                    category = result.category, language = result.language, isMixed = result.isMixed,
+                    checkedAt = System.currentTimeMillis(),
                 )
             )
             show(saved)

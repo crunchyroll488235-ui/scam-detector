@@ -28,6 +28,12 @@
     <string name="verdict_no_model">ابھی چیک نہیں ہوا</string>
     <string name="verdict_no_model_text">اس آزمائشی ورژن میں فراڈ پہچاننے والا ماڈل نہیں ہے، اس لیے یہ پیغامات کے بارے میں فیصلہ نہیں کر سکتا۔</string>
     <string name="your_message">آپ کا پیغام</string>
+    <string name="language_found">زبان: %1$s</string>
+    <string name="language_mixed">زبان: %1$s، دوسری زبان کے ساتھ ملی ہوئی</string>
+    <string name="language_unknown">زبان پہچانی نہیں گئی۔ یہ ایپ انگریزی، اردو اور رومن اردو جانتی ہے۔</string>
+    <string name="language_english">انگریزی</string>
+    <string name="language_urdu">اردو</string>
+    <string name="language_roman_urdu">رومن اردو</string>
     <string name="signs_title">غور کرنے کی باتیں</string>
     <string name="signs_none">فراڈ کی کوئی عام نشانی نہیں ملی۔ اس کا مطلب یہ نہیں کہ پیغام محفوظ ہے۔</string>
     <string name="sign_short_link">چھوٹا کیا ہوا لنک</string>

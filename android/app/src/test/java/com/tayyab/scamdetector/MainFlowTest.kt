@@ -66,6 +66,7 @@ class MainFlowTest {
         checkAndWait("Kal class hai")
         assertEquals(app.getString(R.string.verdict_no_model), find<TextView>(R.id.verdict)!!.text)
         assertEquals("Kal class hai", find<TextView>(R.id.message)!!.text.toString())
+        assertEquals("Language: Roman Urdu", find<TextView>(R.id.language)!!.text)
 
         screen.onBackPressedDispatcher.onBackPressed()
         waitUntil("recent message on Home") { rows(R.id.recent) == 1 }

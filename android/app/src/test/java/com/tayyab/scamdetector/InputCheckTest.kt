@@ -3,8 +3,6 @@ package com.tayyab.scamdetector
 import com.tayyab.scamdetector.analysis.InputCheck.MAX_LENGTH
 import com.tayyab.scamdetector.analysis.InputCheck.problemWith
 import com.tayyab.scamdetector.analysis.InputProblem
-import com.tayyab.scamdetector.analysis.NoModelAnalyzer
-import com.tayyab.scamdetector.analysis.Verdict
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -27,9 +25,5 @@ class InputCheckTest {
 
     @Test fun `normal text in all three languages`() {
         listOf("Hi", "Kal class hai", "کل کلاس ہے", "Dear customer آپ کا کارڈ 🎁").forEach { assertNull(problemWith(it)) }
-    }
-
-    @Test fun `without a model the app never guesses`() {
-        assertEquals(Verdict.NO_MODEL, NoModelAnalyzer().analyze("You won a prize, send your PIN").verdict)
     }
 }

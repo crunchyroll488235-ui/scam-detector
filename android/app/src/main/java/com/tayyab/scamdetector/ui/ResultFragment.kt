@@ -8,6 +8,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.tayyab.scamdetector.R
+import com.tayyab.scamdetector.analysis.Language
 import com.tayyab.scamdetector.databinding.FragmentResultBinding
 import com.tayyab.scamdetector.databinding.ItemSignBinding
 
@@ -24,6 +25,12 @@ class ResultFragment : Fragment(R.layout.fragment_result) {
         }
     }
 
+    private fun nameOf(language: Language) = when (language) {
+        Language.URDU -> R.string.language_urdu
+        Language.ROMAN_URDU -> R.string.language_roman_urdu
+        else -> R.string.language_english
+    }
+
     private fun show(views: FragmentResultBinding, result: ShownResult) {
         val item = result.item
         val style = VerdictStyle.of(item.verdict)
@@ -35,6 +42,13 @@ class ResultFragment : Fragment(R.layout.fragment_result) {
         views.verdictCard.strokeColor = color
         views.explanation.setText(style.explanation)
         views.message.showMessage(SignText.highlight(requireContext(), item.text, result.signs))
+        views.language.isVisible = item.language != null          // empty for messages saved by the first test version
+        views.language.text = when {
+            item.language == null -> null
+            item.language == Language.UNKNOWN -> getString(R.string.language_unknown)
+            item.isMixed -> getString(R.string.language_mixed, getString(nameOf(item.language)))
+            else -> getString(R.string.language_found, getString(nameOf(item.language)))
+        }
         views.signs.removeAllViews()
         for (line in SignText.lines(requireContext(), result.signs)) {
             val row = ItemSignBinding.inflate(layoutInflater, views.signs, true)

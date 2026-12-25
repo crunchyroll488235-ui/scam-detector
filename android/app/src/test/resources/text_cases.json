@@ -1,0 +1,254 @@
+[
+ {
+  "text": "",
+  "masked": "",
+  "cleaned": "",
+  "language": "unknown",
+  "mixed": false
+ },
+ {
+  "text": "   ",
+  "masked": "   ",
+  "cleaned": "",
+  "language": "unknown",
+  "mixed": false
+ },
+ {
+  "text": "🎁🎁",
+  "masked": "🎁🎁",
+  "cleaned": "🎁 🎁",
+  "language": "unknown",
+  "mixed": false
+ },
+ {
+  "text": "...",
+  "masked": "...",
+  "cleaned": "",
+  "language": "unknown",
+  "mixed": false
+ },
+ {
+  "text": "Hi",
+  "masked": "Hi",
+  "cleaned": "hi",
+  "language": "roman_urdu",
+  "mixed": false
+ },
+ {
+  "text": "Congratulations!!!! You WON $500, visit https://example.com now",
+  "masked": "Congratulations!!!! You WON <AMOUNT> visit <URL> now",
+  "cleaned": "congratulations ! ! you won <AMOUNT> visit <URL> now",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "Your OTP is 123456. Don't share it.",
+  "masked": "Your OTP is <CODE>. Don't share it.",
+  "cleaned": "your otp is <CODE> dont share it",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "123456 is your code",
+  "masked": "<CODE> is your code",
+  "cleaned": "<CODE> is your code",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "xxxx1234 card blocked",
+  "masked": "<ACCOUNT> card blocked",
+  "cleaned": "<ACCOUNT> card blocked",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "Call (201) 555-0100 or +92 300 0000000 or 021 111 000 000",
+  "masked": "Call <PHONE> or <PHONE> or <PHONE>",
+  "cleaned": "call <PHONE> or <PHONE> or <PHONE>",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "Mail a.b@example.com, CNIC 11111-1111111-1",
+  "masked": "Mail <EMAIL>, CNIC <CNIC>",
+  "cleaned": "mail <EMAIL> cnic <CNIC>",
+  "language": "roman_urdu",
+  "mixed": false
+ },
+ {
+  "text": "IBAN PK00ABCD0000000000000000, card 0000 0000 0000 0000",
+  "masked": "IBAN <ACCOUNT>, card <ACCOUNT>",
+  "cleaned": "iban <ACCOUNT> card <ACCOUNT>",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "Login from 192.0.2.1",
+  "masked": "Login from <NUMBER>",
+  "cleaned": "login from <NUMBER>",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "Join whatsapp://chat/?code=abc",
+  "masked": "Join <URL>",
+  "cleaned": "join <URL>",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "Mubarak ho! Aap ka Rs. 5000/- ka inaaaam nikla hai, 0300-0000000 par call karein",
+  "masked": "Mubarak ho! Aap ka <AMOUNT> ka inaaaam nikla hai, <PHONE> par call karein",
+  "cleaned": "mubarak ho ! aap ka <AMOUNT> ka inaam nikla hai <PHONE> par call karein",
+  "language": "roman_urdu",
+  "mixed": false
+ },
+ {
+  "text": "Bhai 5 lakh rupay bhej do, bit.ly/abc",
+  "masked": "Bhai <AMOUNT> bhej do, <URL_SHORT>",
+  "cleaned": "bhai <AMOUNT> bhej do <URL_SHORT>",
+  "language": "roman_urdu",
+  "mixed": false
+ },
+ {
+  "text": "Kal class nau baje hai, jaldi aana",
+  "masked": "Kal class nau baje hai, jaldi aana",
+  "cleaned": "kal class nau baje hai jaldi aana",
+  "language": "roman_urdu",
+  "mixed": false
+ },
+ {
+  "text": "Dear <NAME>, XXX call karein",
+  "masked": "Dear <NAME>, XXX call karein",
+  "cleaned": "dear call karein",
+  "language": "roman_urdu",
+  "mixed": false
+ },
+ {
+  "text": "Nahin yaar, main ghar par hoon aur kal aaunga",
+  "masked": "Nahin yaar, main ghar par hoon aur kal aaunga",
+  "cleaned": "nahin yaar main ghar par hoon aur kal aaunga",
+  "language": "roman_urdu",
+  "mixed": false
+ },
+ {
+  "text": "Meeting is at 10, please bring your report",
+  "masked": "Meeting is at 10, please bring your report",
+  "cleaned": "meeting is at 10 please bring your report",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "آپ كا اكاؤنٹ مُعطَّل ہے، کوڈ ۱۲۳۴ بھیجیں",
+  "masked": "آپ كا اكاؤنٹ مُعطَّل ہے، کوڈ <CODE> بھیجیں",
+  "cleaned": "آپ کا اکاؤنٹ معطل ہے کوڈ <CODE> بھیجیں",
+  "language": "urdu",
+  "mixed": false
+ },
+ {
+  "text": "کل اسکول میں والدین کی میٹنگ صبح ۱۰ بجے ہے۔",
+  "masked": "کل اسکول میں والدین کی میٹنگ صبح 10 بجے ہے۔",
+  "cleaned": "کل اسکول میں والدین کی میٹنگ صبح 10 بجے ہے",
+  "language": "urdu",
+  "mixed": false
+ },
+ {
+  "text": "آپ نے ۲۵۰۰۰ روپے جیتے، ۰۳۰۰۰۰۰۰۰۰۰ پر کال کریں",
+  "masked": "آپ نے <AMOUNT> جیتے، <PHONE> پر کال کریں",
+  "cleaned": "آپ نے <AMOUNT> جیتے <PHONE> پر کال کریں",
+  "language": "urdu",
+  "mixed": false
+ },
+ {
+  "text": "آپ آئیں گے؟",
+  "masked": "آپ آئیں گے؟",
+  "cleaned": "آپ آئیں گے ?",
+  "language": "urdu",
+  "mixed": false
+ },
+ {
+  "text": "بينك كا كارڈ",
+  "masked": "بينك كا كارڈ",
+  "cleaned": "بینک کا کارڈ",
+  "language": "urdu",
+  "mixed": false
+ },
+ {
+  "text": "Dear customer آپ کا ATM بند ہے 🎁",
+  "masked": "Dear customer آپ کا ATM بند ہے 🎁",
+  "cleaned": "dear customer آپ کا atm بند ہے 🎁",
+  "language": "urdu",
+  "mixed": false
+ },
+ {
+  "text": "آپ کا اکاؤنٹ بند ہو گیا ہے please verify your details now",
+  "masked": "آپ کا اکاؤنٹ بند ہو گیا ہے please verify your details now",
+  "cleaned": "آپ کا اکاؤنٹ بند ہو گیا ہے please verify your details now",
+  "language": "urdu",
+  "mixed": true
+ },
+ {
+  "text": "Aap ka parcel aa gaya hai jaldi karein please confirm your delivery address with the office",
+  "masked": "Aap ka parcel aa gaya hai jaldi karein please confirm your delivery address with the office",
+  "cleaned": "aap ka parcel aa gaya hai jaldi karein please confirm your delivery address with the office",
+  "language": "roman_urdu",
+  "mixed": true
+ },
+ {
+  "text": "𝐖𝐈𝐍 ＷＩＮ w​in 0300​0000000",
+  "masked": "WIN WIN win <PHONE>",
+  "cleaned": "win win win <PHONE>",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "❤️ 👨‍👩‍👧 ok 👍🏽",
+  "masked": "❤ 👨👩👧 ok 👍🏽",
+  "cleaned": "❤ 👨 👩 👧 ok 👍 🏽",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "Café naïve Ünïcode",
+  "masked": "Café naïve Ünïcode",
+  "cleaned": "café naïve Ünïcode",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "Привет, как дела",
+  "masked": "Привет, как дела",
+  "cleaned": "",
+  "language": "unknown",
+  "mixed": false
+ },
+ {
+  "text": "½ price ﷺ ﷲ",
+  "masked": "1⁄2 price صلى الله عليه وسلم الله",
+  "cleaned": "1 2 price صلی اللہ علیہ وسلم اللہ",
+  "language": "urdu",
+  "mixed": false
+ },
+ {
+  "text": "one\ttwo\r\nthree four five six",
+  "masked": "one\ttwo\r\nthree four five six",
+  "cleaned": "one two three four five six",
+  "language": "english",
+  "mixed": false
+ },
+ {
+  "text": "https://Example.COM/A?b=1<br> \"www.test.pk\"",
+  "masked": "<URL><br> \"<URL>\"",
+  "cleaned": "<URL> br <URL>",
+  "language": "roman_urdu",
+  "mixed": false
+ },
+ {
+  "text": "noooooo waaaay!!!!!!",
+  "masked": "noooooo waaaay!!!!!!",
+  "cleaned": "noo waay ! !",
+  "language": "roman_urdu",
+  "mixed": false
+ }
+]

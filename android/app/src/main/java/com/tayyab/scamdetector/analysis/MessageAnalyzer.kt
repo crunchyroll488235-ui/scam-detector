@@ -8,14 +8,18 @@ data class Analysis(
     val verdict: Verdict,
     val confidence: Float? = null,
     val category: String? = null,
-    val language: String? = null,
+    val language: Language? = null,
+    val isMixed: Boolean = false,
 )
 
 interface MessageAnalyzer {
     fun analyze(text: String): Analysis
 }
 
-/** Used until the trained model exists. It never guesses. */
-class NoModelAnalyzer : MessageAnalyzer {
-    override fun analyze(text: String) = Analysis(Verdict.NO_MODEL)
+/** Used until the trained model exists. It finds the language but never guesses whether a message is a scam. */
+class NoModelAnalyzer(private val languages: LanguageDetector) : MessageAnalyzer {
+    override fun analyze(text: String): Analysis {
+        val found = languages.detect(text)
+        return Analysis(Verdict.NO_MODEL, language = found.language, isMixed = found.isMixed)
+    }
 }
