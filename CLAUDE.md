@@ -47,4 +47,5 @@ The proposal is the scope contract. Ask before adding or dropping anything.
 
 - Tests: `python -m pytest`
 - Dataset stages, in order: `python -m src.collect`, `python -m src.dedupe`, `python -m src.label make`, then people label, then `python -m src.label read`, `python -m src.build_dataset`
+- Language detection: `python -m src.language` (after `dedupe`)
 - Second labeller: `python -m src.label second`, then `python -m src.label kappa`

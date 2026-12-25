@@ -28,6 +28,15 @@ One line each: what was decided and why.
 | D22 | 1 | Keep at most 5 near-copies of each synthetic pattern | 3,400 rows hold only 37 patterns (`reports/tables/pool_by_source.csv`), which would otherwise dominate |
 | D23 | 1 | Record every message's sheet in `data/label_sheets.csv` (ids only, no text) | New messages never change sheets already sent |
 | D24 | 1 | In Phase 2, any group that contains a synthetic message goes to training as a whole | Validation and test stay fully real |
+| D25 | 2 | Start text cleaning and language detection before Phase 1 is finished | Student approved. Neither needs scam labels |
+| D26 | 2 | Cleaning masks first, then returns tokens joined by spaces. Word features will split on spaces | Kotlin can repeat it exactly, and no `\w` is needed |
+| D27 | 2 | Placeholders stay in capitals with brackets, such as `<PHONE>`, and all other text is lowercase | They can never match a real word (risk 7) |
+| D28 | 2 | Remove `<NAME>` and `XXX` | People add them by hand, so they never appear in the app (risk 8) |
+| D29 | 2 | Keep `! ? % * #`, money signs and emoji. Drop other punctuation | The proposal promises to remove unnecessary symbols, but these are scam signals |
+| D30 | 2 | Limit every repeat in the masking patterns | A 20,000-character message froze the first version for over 20 seconds |
+| D31 | 2 | Tell English from Roman Urdu by 1,500 scored letter pieces | Best of the methods tried, small, and easy to copy to Kotlin |
+| D32 | 2 | Train the language scores on UCI Roman Urdu (reviews and comments) and UCI English SMS | Real text with a CC BY 4.0 licence. Used for language only, never as scam data |
+| D33 | 2 | Flag a message as mixed after 4 words in a row from another language | About 1% false alarms on English SMS. Chosen on the same tests it is reported on, so measure again on labelled data |
 
 ## Waiting for the student's answer
 

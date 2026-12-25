@@ -12,9 +12,12 @@ Last updated: 25 December 2026
 - Student approved synthetic messages for training only
 - 14 labelling sheets sent to the student: 001 to 013 are real English (3,243 messages), 014 is synthetic (117 messages)
 
+- Phase 2, started early with the student's approval: `src/preprocess.py`, `src/language.py`, tests, `notebooks/02_preprocessing.ipynb`
+
 ### Next
 - Student: volunteer form, author emails, labelling, second labeller
 - Then: `label read`, `build_dataset`, kappa, exploratory charts and `notebooks/01_eda`
+- Phase 2, once real data arrives: spelling-variant dictionary (training data only), data split, language detection measured on people's labels
 
 ### Blocked or waiting
 - Real messages: 700 scam and 700 legitimate in each of Urdu and Roman Urdu. There are none yet

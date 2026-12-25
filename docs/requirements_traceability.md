@@ -25,11 +25,11 @@ Status values: **Not started**, **In progress**, **Met** (with a link to the evi
 
 | ID | Promise | Proposal | Where it will be met | Status |
 |---|---|---|---|---|
-| R12 | Unnecessary characters, symbols and extra spaces removed | 5.3 | Phase 2: `src/preprocess.py` | Not started |
-| R13 | Roman Urdu spelling variations handled | 5.3 | Phase 2: variant dictionary, plus character TF-IDF | Not started |
-| R14 | Text normalization and tokenization | 5.3 | Phase 2: `src/preprocess.py` | Not started |
-| R15 | Urdu script, Roman Urdu and English processed | 5.3 | Phase 2: unit tests per language | Not started |
-| R16 | Mixed-language messages handled | 5.3 | Phase 2: language detection and mixed flag | Not started |
+| R12 | Unnecessary characters, symbols and extra spaces removed | 5.3 | Phase 2: `src/preprocess.py`, `tests/test_preprocess.py` | Met |
+| R13 | Roman Urdu spelling variations handled | 5.3 | Phase 2: variant dictionary, plus character TF-IDF | In progress. The dictionary waits for real training data |
+| R14 | Text normalization and tokenization | 5.3 | Phase 2: `src/preprocess.py`, `tests/test_preprocess.py` | Met |
+| R15 | Urdu script, Roman Urdu and English processed | 5.3 | Phase 2: unit tests per language | Met |
+| R16 | Mixed-language messages handled | 5.3 | Phase 2: `src/language.py`, `reports/tables/language_detection.csv` | In progress. To be measured on real mixed messages |
 | R17 | Irrelevant content removed | 5.3 | Phase 1: exclusion rules in the labelling guide | In progress |
 | R18 | Word-level TF-IDF | 5.4, 5.1 | Phase 3: `src/train.py` | Not started |
 | R19 | Character-level TF-IDF | 5.4, 5.1 | Phase 3: `src/train.py` | Not started |
@@ -70,7 +70,7 @@ Status values: **Not started**, **In progress**, **Met** (with a link to the evi
 |---|---|---|---|---|
 | R40 | Kotlin and Android SDK with XML layouts | 6 | Phase 5: `android/` | Not started |
 | R41 | Python, Pandas, NumPy and Scikit-learn | 6 | Phase 0: `requirements.txt`, `tests/test_environment.py`. Used in Phases 1 to 4 | In progress |
-| R42 | NLTK for text preprocessing and tokenization | 6 | Phase 2: `notebooks/02_preprocessing` | Not started |
+| R42 | NLTK for text preprocessing and tokenization | 6 | Phase 2: `notebooks/02_preprocessing.ipynb` | In progress |
 | R43 | Matplotlib and Seaborn for charts | 6 | Phases 1 and 3: `reports/figures/` | Not started |
 | R44 | On-device model through ONNX Runtime, or directly in Kotlin | 6 | Phase 4 | Not started |
 | R45 | SQLite for message history | 6 | Phase 5 | Not started |
