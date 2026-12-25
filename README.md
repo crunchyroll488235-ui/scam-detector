@@ -5,7 +5,7 @@ Student: Tayyab Razzaq (236144). Supervisor: Sana Azam.
 
 An Android app that labels a message Scam or Legitimate in English, Urdu and Roman Urdu. It names the scam category and shows the warning signs. A classical machine learning model runs on the phone, so messages never leave it.
 
-**Status:** Phase 0 (setup). There is no dataset, model or app yet. See `PROGRESS.md`.
+**Status:** Phase 1 (dataset). The collection and labelling tools work. The dataset is not finished, and there is no model or app yet. See `PROGRESS.md`.
 
 ## Quick start
 

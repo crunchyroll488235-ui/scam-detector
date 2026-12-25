@@ -52,7 +52,7 @@ python -m pip install -r requirements.txt
 python -m pytest
 ```
 
-The last line of the output should say `30 passed`.
+The last line of the output should say `passed`, with no failures.
 
 ## 3. Set up Android Studio (before Phase 5)
 

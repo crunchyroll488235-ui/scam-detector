@@ -2,22 +2,21 @@
 
 Last updated: 25 December 2026
 
-## Current phase: 0 (plan and setup), waiting for the student's approval
+## Current phase: 1 (dataset), paused because real Urdu and Roman Urdu data is missing
 
 ### Done
-- Read the full proposal, including the workflow diagram
-- Folder structure, Python environment, Git repository
-- Code pushed to https://github.com/crunchyroll488235-ui/scam-detector (public), branch `main`
-- `docs/requirements_traceability.md`: 47 proposal promises, 9 extra items from the brief
-- `docs/risks.md`, `docs/decisions.md`, `docs/setup.md`
-- `tests/test_environment.py`: 30 checks pass, also from a fresh clone
-- Dataset sites allowed and reachable: UCI, Kaggle, Hugging Face, Mendeley Data
+- Phase 0, approved by the student
+- Search for public datasets: `data/sources.csv`, counts in `reports/tables/source_audit.csv`
+- `src/collect.py`, `src/mask_pii.py`, `src/dedupe.py`, `src/label.py`, `src/build_dataset.py`, with tests
+- `docs/labelling_guide.md`, `docs/volunteer_form.md`, `data/collection_template.csv`, `docs/data_requests.md`
+- 13 English labelling sheets (3,243 messages) sent to the student
 
 ### Next
-- Phase 1: check public datasets, then write the labelling guide, volunteer form and CSV template
+- Student: volunteer form, author emails, labelling, second labeller
+- Then: `label read`, `build_dataset`, kappa, exploratory charts and `notebooks/01_eda`
 
 ### Blocked or waiting
-- Student's approval of the plan
-- Answers to Q1 to Q5 in `docs/decisions.md`
-- Android SDK is not installed on the build machine (needed in Phase 5). Its download site is now reachable
-- `zenodo.org`, `figshare.com`, `doi.org` and `api.crossref.org` are still blocked on the build machine. The last two will help verify references in Phase 6
+- Real messages: 700 scam and 700 legitimate in each of Urdu and Roman Urdu. There are none yet
+- Answers to Q5 and Q6 in `docs/decisions.md`
+- Finished sheets go in `data/interim/labelling/done/`. That folder is not in Git, so the student must keep copies
+- Android SDK is not installed on the build machine (needed in Phase 5)

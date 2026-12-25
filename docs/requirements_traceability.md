@@ -9,16 +9,16 @@ Status values: **Not started**, **In progress**, **Met** (with a link to the evi
 
 | ID | Promise | Proposal | Where it will be met | Status |
 |---|---|---|---|---|
-| R01 | Labelled dataset of scam and legitimate messages in English, Urdu and Roman Urdu | Obj 1, 5.2, Out 1 | Phase 1: `data/processed/dataset.csv` | Not started |
-| R02 | About 10,000 messages | Obj 1, 5.2 | Phase 1: data card | Not started |
+| R01 | Labelled dataset of scam and legitimate messages in English, Urdu and Roman Urdu | Obj 1, 5.2, Out 1 | Phase 1: `data/processed/dataset.csv` | In progress |
+| R02 | About 10,000 messages | Obj 1, 5.2 | Phase 1: data card | In progress, real Urdu and Roman Urdu data missing |
 | R03 | Different spelling variations included | Obj 1, 5.2 | Phase 1: data card, spelling-variant count | Not started |
 | R04 | Mixed-language messages included | Obj 1, 5.2 | Phase 1: `is_mixed` column | Not started |
-| R05 | Duplicate messages removed | Obj 1, 5.2, 5.3 | Phase 1: deduplication and `group_id` | Not started |
-| R06 | Personal or sensitive information excluded | Obj 1, 5.2 | Phase 1: `src/mask_pii.py` and its tests | Not started |
-| R07 | Each message labelled by language and classification category | Obj 1, 5.2 | Phase 1: `language`, `label`, `category` columns | Not started |
-| R08 | Scam types covered: fake offers, prizes, phishing links, banking fraud, fake jobs, requests for personal or financial information | 5.2 | Phase 1: labelling guide and counts by category | Not started |
+| R05 | Duplicate messages removed | Obj 1, 5.2, 5.3 | Phase 1: `src/dedupe.py` and its tests | In progress |
+| R06 | Personal or sensitive information excluded | Obj 1, 5.2 | Phase 1: `src/mask_pii.py` and its tests | In progress, names are marked during labelling |
+| R07 | Each message labelled by language and classification category | Obj 1, 5.2 | Phase 1: `src/label.py`, labelling guide | In progress |
+| R08 | Scam types covered: fake offers, prizes, phishing links, banking fraud, fake jobs, requests for personal or financial information | 5.2 | Phase 1: labelling guide and counts by category | In progress |
 | R09 | Legitimate types covered: personal, educational, professional, informational | 5.2 | Phase 1: labelling guide and collection quotas | Not started |
-| R10 | Collected from public research datasets, reliable online sources and voluntarily shared samples | 5.2 | Phase 1: `data/sources.csv`, `source_type` column | Not started |
+| R10 | Collected from public research datasets, reliable online sources and voluntarily shared samples | 5.2 | Phase 1: `data/sources.csv`, `source_type` column | In progress |
 | R11 | Covers SMS, WhatsApp and email messages | 1, 2, 3 | Phase 1: data card. Phase 5: paste any text | Not started |
 
 ## Preprocessing and features
@@ -30,7 +30,7 @@ Status values: **Not started**, **In progress**, **Met** (with a link to the evi
 | R14 | Text normalization and tokenization | 5.3 | Phase 2: `src/preprocess.py` | Not started |
 | R15 | Urdu script, Roman Urdu and English processed | 5.3 | Phase 2: unit tests per language | Not started |
 | R16 | Mixed-language messages handled | 5.3 | Phase 2: language detection and mixed flag | Not started |
-| R17 | Irrelevant content removed | 5.3 | Phase 1: exclusion rules in the labelling guide | Not started |
+| R17 | Irrelevant content removed | 5.3 | Phase 1: exclusion rules in the labelling guide | In progress |
 | R18 | Word-level TF-IDF | 5.4, 5.1 | Phase 3: `src/train.py` | Not started |
 | R19 | Character-level TF-IDF | 5.4, 5.1 | Phase 3: `src/train.py` | Not started |
 | R20 | Combined word and character TF-IDF | Obj 2, 5.4 | Phase 3: `FeatureUnion` | Not started |
