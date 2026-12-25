@@ -25,7 +25,7 @@ SOURCES = [
     dict(key="uci", name="UCI SMS Spam Collection", status="use", source_type="public", licence="CC BY 4.0",
          url="https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
          download="https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
-         file="uci_228/SMSSpamCollection", text="text", label="label",
+         zipped=True, file="uci_228/SMSSpamCollection", text="text", label="label",
          sha256="7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
          notes="Real messages, 2011 or earlier, UK and Singapore. Labelled spam, not scam, so each needs relabelling."),
     dict(key="smishtank", name="Smishtank Dataset I", status="use", source_type="public",
@@ -42,23 +42,27 @@ SOURCES = [
          notes="Its description mentions template IDs, so messages were built from templates. Treated as synthetic."),
     dict(key="rizwan", name="Roman Urdu Scam SMS Synthetic Dataset", status="ask", source_type="synthetic",
          licence="CC BY 4.0", url="https://www.kaggle.com/datasets/rizz01107/roman-urdu-scam-sms-synthetic-dataset",
+         download="https://www.kaggle.com/api/v1/datasets/download/rizz01107/roman-urdu-scam-sms-synthetic-dataset", zipped=True,
          file="kaggle_roman-urdu-scam-sms-synthetic-dataset/roman_urdu_scam_sms.csv", text="text", label="label",
          sha256="512493e93b1c1739eebe56e4766b59e2b92049ed1afd10d9d45aad46a836b33e",
          notes="The author states that it is fully synthetic."),
     dict(key="farha", name="Urdu Smishing Detector examples", status="no", source_type="synthetic", licence="None stated",
          url="https://github.com/muhammadfarhaiqbal/urdu-smishing-detector",
+         download="https://raw.githubusercontent.com/muhammadfarhaiqbal/urdu-smishing-detector/HEAD/dataset.csv",
          file="gh_muhammadfarhaiqbal_urdu-smishing-detector/dataset.csv", text="text", label="label",
          sha256="f2d1e600530baa175ea93a8258b349f7313e10a1cc28737083f8b2f4276d45f1",
          notes="The author states that all messages were invented. No licence."),
     dict(key="pakistan_kaggle", name="Pakistan SMS Classification Dataset", status="no", source_type="synthetic",
          licence="CC0 claimed by uploader",
          url="https://www.kaggle.com/datasets/muhammadhumyun/pakistan-sms-classification-dataset",
+         download="https://www.kaggle.com/api/v1/datasets/download/muhammadhumyun/pakistan-sms-classification-dataset", zipped=True,
          file="kaggle_pakistan-sms-classification-dataset/Pakistan_sms_dataset.csv", text="Messages", label="Label",
          sha256="995571e093da1035c9e1dabc4796d26c0e5eab1ed562f62d3ebc86bf27d6e682",
          notes="Claims no synthetic messages, but holds leftover chatbot text and no Urdu. Origin cannot be trusted."),
     dict(key="easypaisa", name="Roman Urdu Easypaisa Smishing Dataset", status="no", source_type="synthetic",
          licence="CC0 claimed by uploader",
          url="https://www.kaggle.com/datasets/sameeluzzaman/roman-urdu-easypaisa-smishing-dataset-pakistan",
+         download="https://www.kaggle.com/api/v1/datasets/download/sameeluzzaman/roman-urdu-easypaisa-smishing-dataset-pakistan", zipped=True,
          file="kaggle_roman-urdu-easypaisa-smishing-dataset-pakistan/FINAL_THESIS_160_ROWS.xlsx", text="text",
          label="category", sha256="035b490056f36fda2c7bbb28be35c1aa3660ddafd046e18c5814b4483dc3114d",
          notes="Every scam row is marked synthetic in the file. No description of where the normal rows came from."),
@@ -89,11 +93,9 @@ def fetch(source):
     """Return the local file, downloading it first if needed, and check that it is the expected version."""
     path = config.RAW_DIR / source["file"]
     if not path.exists():
-        if "download" not in source:
-            return None
         path.parent.mkdir(parents=True, exist_ok=True)
         data = urllib.request.urlopen(source["download"], timeout=60).read()
-        if source["download"].endswith(".zip"):
+        if source.get("zipped"):
             data = zipfile.ZipFile(io.BytesIO(data)).read(path.name)
         path.write_bytes(data)
     found = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -150,9 +152,6 @@ def main():
     audit, collected = [], []
     for source in SOURCES:
         path = fetch(source)
-        if path is None:
-            print(f"Skipped {source['name']}: download it by hand from {source['url']}")
-            continue
         table = read(source, path)
         audit.append(dict(source=source["name"], status=source["status"], source_type=source["source_type"],
                           rows=len(table), unique_ignoring_numbers=table["text"].map(rough_key).nunique(),
