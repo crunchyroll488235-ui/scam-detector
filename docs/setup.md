@@ -1,0 +1,61 @@
+# Setting up your computer
+
+Not tested on Windows or macOS yet. Tell me which system you use and what happens.
+
+## What you need
+
+| Tool | Used for | When |
+|---|---|---|
+| Python 3.13 | Machine learning | Now |
+| Git | Saving versions | Now |
+| Visual Studio Code, with its Python and Jupyter extensions | Editing and notebooks | Now |
+| Android Studio (includes the JDK, Android SDK and emulator) | The app | Before Phase 5 |
+
+## 1. Install the tools
+
+**Windows** (in PowerShell):
+
+```powershell
+winget install Python.Python.3.13
+winget install Git.Git
+winget install Microsoft.VisualStudioCode
+winget install Google.AndroidStudio
+```
+
+**macOS or Linux:** download from the official sites: https://www.python.org/downloads/, https://git-scm.com/downloads, https://code.visualstudio.com and https://developer.android.com/studio.
+
+## 2. Set up the project
+
+Open a terminal in the `scam-detector` folder.
+
+**Windows:**
+
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest
+```
+
+If PowerShell refuses to run the activate script, run this once in the same window and try again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+```
+
+**macOS or Linux:**
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest
+```
+
+The last line of the output should say `30 passed`.
+
+## 3. Set up Android Studio (before Phase 5)
+
+1. Open Android Studio and accept the standard setup. It downloads the Android SDK.
+2. For an emulator: **Tools > Device Manager > Create device**, then choose a phone.
+3. For your own phone: in **Settings > About phone**, tap **Build number** seven times. Then turn on **USB debugging** in **Developer options** and connect the cable.

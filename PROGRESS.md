@@ -1,0 +1,21 @@
+# Progress
+
+Last updated: 25 December 2026
+
+## Current phase: 0 (plan and setup), waiting for the student's approval
+
+### Done
+- Read the full proposal, including the workflow diagram
+- Folder structure, Python environment, Git repository
+- `docs/requirements_traceability.md`: 47 proposal promises, 9 extra items from the brief
+- `docs/risks.md`, `docs/decisions.md`, `docs/setup.md`
+- `tests/test_environment.py`: 30 checks pass
+
+### Next
+- Phase 1: check public datasets, then write the labelling guide, volunteer form and CSV template
+
+### Blocked or waiting
+- Student's approval of the plan
+- Answers to Q1 to Q4 in `docs/decisions.md`
+- A private GitHub repository to keep the work safe
+- Android SDK is not installed on the build machine (needed in Phase 5)
