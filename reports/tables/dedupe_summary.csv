@@ -1,0 +1,5 @@
+step,messages
+collected,6636
+after removing messages without words,6631
+after removing duplicates,6039
+groups of near-copies,5670
