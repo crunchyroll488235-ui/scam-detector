@@ -1,8 +1,19 @@
 # Volunteer collection form
 
-Copy this into a new Google Form. **Keep the question titles exactly as written**, because `src/collect.py` looks for them.
-In the form settings, turn **off** "Collect email addresses" and "Limit to 1 response".
-Please check the Urdu wording before you share it. Ask your supervisor to approve the form first.
+Approved by the supervisor (reported by the student, December 2026).
+
+**Easiest way:** run `docs/create_volunteer_form.gs`. It builds the whole form in your Google account, and the steps are at the top of the file.
+**By hand:** copy the text below into a new Google Form. Keep the question titles exactly as written, because `src/collect.py` looks for them. In the form settings, turn **off** "Collect email addresses" and "Limit to 1 response".
+
+Before you share it, check the Urdu wording. It uses masculine verbs for you (رہا ہوں), so change them if needed. Then open the link in a private browser window and send one test answer, to be sure that anyone can use it.
+
+## Message to send with the link
+
+> السلام علیکم! میں اپنے فائنل ایئر پروجیکٹ کے لیے ایک ایپ بنا رہا ہوں جو فراڈ پیغامات سے خبردار کرے گی۔ مجھے اصلی فراڈ پیغامات اور عام پیغامات دونوں چاہییں، خاص طور پر اردو اور رومن اردو میں۔ براہ کرم نام اور نمبر مٹا کر یہاں پیسٹ کریں: [link]
+
+> Assalam o alaikum! Main apne final year project ke liye aik app bana raha hoon jo fraud messages se khabardar kare gi. Mujhe asli fraud messages aur aam messages dono chahiye, khaas tor par Urdu aur Roman Urdu mein. Naam aur number hata kar yahan paste kar dein: [link]
+
+Share it with class groups, family and friends. Ask people to look in their SMS spam folder too.
 
 ## Form title
 

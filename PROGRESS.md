@@ -6,6 +6,7 @@ Last updated: 25 December 2026
 
 ### Done
 - Phase 0, approved by the student
+- Volunteer form script `docs/create_volunteer_form.gs`: commands checked against Google's reference and run against a stand-in, not run in Google yet
 - Search for public datasets: `data/sources.csv`, counts in `reports/tables/source_audit.csv`
 - `src/collect.py`, `src/mask_pii.py`, `src/dedupe.py`, `src/label.py`, `src/build_dataset.py`, with tests
 - `docs/labelling_guide.md`, `docs/volunteer_form.md`, `data/collection_template.csv`, `docs/data_requests.md`
@@ -24,6 +25,9 @@ Last updated: 25 December 2026
 - Phase 2, once real data arrives: spelling-variant dictionary (training data only), data split, language detection measured on people's labels
 
 ### Blocked or waiting
+- Replies from the authors: the student sent the COMSATS, Ayaz and LUMS emails (reported 25 December 2026). Do not use those datasets before they agree
+- Volunteer form: approved by the supervisor. Next, the student runs `docs/create_volunteer_form.gs` and shares the link
+- The submission deadline, phone model and Android version are not known yet
 - Real messages: 700 scam and 700 legitimate in each of Urdu and Roman Urdu. There are none yet
 - Answer to Q5 in `docs/decisions.md`
 - Finished sheets go in `data/interim/labelling/done/`. That folder is not in Git, so the student must keep copies

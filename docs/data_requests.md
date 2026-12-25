@@ -3,6 +3,8 @@
 Send these from your **university email address** and copy your supervisor. Fill in the [square brackets].
 Addresses come from the authors' own papers or repository pages. Some may be out of date.
 
+**Status:** the student has sent emails 1 to 3 (reported 25 December 2026). No reply is recorded yet. **Do not use any of these datasets until the authors agree in writing.**
+
 | Priority | Who | Address | Why |
 |---|---|---|---|
 | 1 | COMSATS Roman Urdu SMS corpus (Bilal, Rextin and others) | aimal.rextin@comsats.edu.pk | Real normal messages. The best source for legitimate Roman Urdu |
@@ -60,5 +62,20 @@ Addresses come from the authors' own papers or repository pages. Some may be out
 > Regards,
 > Tayyab Razzaq, Roll No 236144
 > [university email]
+
+## Follow-up, if there is no reply after a week
+
+> Dear [name],
+>
+> I wrote to you on [date] about the [dataset name] for my BS final year project. I know you are busy. Could you tell me whether sharing it for non-commercial academic use is possible? If not, a short "no" also helps me to plan.
+>
+> Regards,
+> Tayyab Razzaq, Roll No 236144
+
+## When a reply arrives
+
+1. **Yes, with files:** upload them in the project chat. Do not put them on GitHub. Tell me any conditions the authors set.
+2. **A form or agreement to sign:** read it with your supervisor. COMSATS needs both signatures. Check whether it lets you upload the data to online tools, because this project is built in one.
+3. **No:** tell me, and we rely more on volunteers.
 
 For the others, reuse Email 2 and change the names, the paper title and the numbers.
