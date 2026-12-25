@@ -3,6 +3,7 @@
 Reads   data/interim/collected.csv
 Writes  data/interim/pool.csv                messages ready for labelling
         reports/tables/dedupe_summary.csv    what was removed
+        reports/tables/pool_by_source.csv    distinct messages and distinct patterns in each source
 
 Run:  python -m src.dedupe
 """
@@ -59,6 +60,10 @@ def main():
     summary = pd.DataFrame(steps, columns=["step", "messages"])
     summary.to_csv(config.TABLES_DIR / "dedupe_summary.csv", index=False)
     print(summary.to_string(index=False))
+
+    by_source = data.groupby(["source_type", "source"])["group_id"].agg(messages="size", patterns="nunique")
+    by_source.to_csv(config.TABLES_DIR / "pool_by_source.csv")
+    print("\n" + by_source.to_string())
 
 
 if __name__ == "__main__":

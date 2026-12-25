@@ -1,6 +1,6 @@
 """Stage 3: labelling sheets for people. The computer suggests, a person decides.
 
-python -m src.label make      write Excel sheets to data/interim/labelling/to_do/
+python -m src.label make      write Excel sheets to data/interim/labelling/to_do/ (old sheets never change)
 python -m src.label read      read finished sheets from data/interim/labelling/done/
 python -m src.label second    write a blind sheet of 500 messages for the second labeller
 python -m src.label kappa     compare both people, write reports/tables/kappa.csv
@@ -21,8 +21,10 @@ CATEGORIES = ["phishing", "banking_fraud", "fake_job", "fake_prize", "info_reque
 LANGUAGES = ["english", "urdu", "roman_urdu"]
 
 FOLDER = config.INTERIM_DIR / "labelling"
+REGISTER = config.ROOT / "data" / "label_sheets.csv"     # which message is in which sheet
 SHEET_SIZE = 250
 NORMAL_ENGLISH = 1700     # UCI has far more normal messages than needed, so take a random part
+SYNTHETIC_COPIES = 5      # most near-copies of one synthetic template to keep
 SECOND_SAMPLE = 500
 
 # First match wins, in the same order as docs/labelling_guide.md.
@@ -36,7 +38,8 @@ CATEGORY_HINTS = [
 ]
 ROMAN_URDU_WORDS = set("aap ap apka aapka apki hai hain ha ho ka ki ke kay ko se main mein mai nahi nahin nai kya kia "
                        "karein karen kar krna karna raha rahi gaya hua wala bhai yar yaar acha theek kal aaj abhi par pe "
-                       "aur ya bhi tha thi mera meri mujhe tum hum jaldi rupay".split())
+                       "aur ya bhi tha thi mera meri mere mujhe tum hum jaldi rupay apke apna apni kr krne krain "
+                       "krwane dia diya gya gaye han hn liye lie pr wapis bhej dain ghalti".split())
 
 COLUMNS = ["id", "message", "suggested_label", "suggested_category", "suggested_language", "ok",
            "label", "category", "language", "is_mixed", "names_to_hide", "notes"]
@@ -56,7 +59,7 @@ def suggest(row):
         language = "english"
 
     source_label = str(row["source_label"])
-    if source_label in ("ham", "legitimate"):
+    if source_label in ("ham", "legitimate", "0"):
         return "legitimate", "none", language
     category = next((name for name, hint in CATEGORY_HINTS if re.search(hint, text, re.IGNORECASE)), "other_scam")
     if source_label == "spam" and category == "other_scam":
@@ -93,33 +96,51 @@ def read_sheet(path):
     return pd.read_excel(path, dtype=str, keep_default_na=False)
 
 
+def choose_new(pool, register):
+    """Messages that are not in any sheet yet, in random order with near-copies next to each other."""
+    new = pool[~pool["id"].isin(register["id"])]
+
+    uci_normal = (pool["source"] == "uci") & (pool["source_label"] == "ham")
+    already = pool.loc[uci_normal, "id"].isin(register["id"]).sum()
+    spare = new[new["id"].isin(pool.loc[uci_normal, "id"])]
+    keep = spare.sample(min(len(spare), max(0, NORMAL_ENGLISH - already)), random_state=config.SEED)
+    new = new.drop(spare.index.difference(keep.index))
+
+    synthetic = new["source_type"] == "synthetic"
+    copy_number = new.sample(frac=1, random_state=config.SEED).groupby("group_id").cumcount()
+    copies_issued = new["group_id"].map(pool[pool["id"].isin(register["id"])]["group_id"].value_counts()).fillna(0)
+    new = new[~synthetic | (copy_number.reindex(new.index) + copies_issued < SYNTHETIC_COPIES)]
+
+    order = new["group_id"].drop_duplicates().sample(frac=1, random_state=config.SEED)
+    return new.set_index("group_id").loc[order].reset_index()
+
+
 def make():
     pool = pd.read_csv(config.INTERIM_DIR / "pool.csv", dtype=str)
-    normal = pool[pool["source_label"] == "ham"]
-    extra = normal.sample(max(0, len(normal) - NORMAL_ENGLISH), random_state=config.SEED).index
-    pool = pool.drop(extra)
+    register = (pd.read_csv(REGISTER, dtype=str) if REGISTER.exists() else pd.DataFrame(columns=["id", "sheet"]))
+    new = choose_new(pool, register)
+    first = register["sheet"].nunique() + 1
+    new["sheet"] = [f"batch_{first + i // SHEET_SIZE:03d}" for i in range(len(new))]
+    register = pd.concat([register, new[["id", "sheet"]]], ignore_index=True)
+    register.to_csv(REGISTER, index=False)
 
-    done = set(read_done()["id"]) if any((FOLDER / "done").glob("*.xlsx")) else set()
-    pool = pool[~pool["id"].isin(done)]
-    suggestions = [suggest(row) for _, row in pool.iterrows()]
-    pool[["suggested_label", "suggested_category", "suggested_language"]] = suggestions
-    pool = pool.rename(columns={"text": "message"})
+    rows = register.merge(pool, on="id", how="left").rename(columns={"text": "message"})
+    if rows["message"].isna().any():
+        print(f"{rows['message'].isna().sum()} messages in the register are missing from the pool")
+        rows = rows.dropna(subset=["message"])
+    rows[["suggested_label", "suggested_category", "suggested_language"]] = [
+        suggest(row) for row in rows.rename(columns={"message": "text"}).to_dict("records")]
     for name in COLUMNS[5:]:
-        pool[name] = ""
+        rows[name] = ""
+    for name, sheet in rows.groupby("sheet"):
+        if not (FOLDER / "done" / f"{name}.xlsx").exists():
+            write_sheet(sheet, FOLDER / "to_do" / f"{name}.xlsx", COLUMNS)
 
-    # Shuffle whole groups: every sheet has a mix, and near-copies stay next to each other.
-    order = pool["group_id"].drop_duplicates().sample(frac=1, random_state=config.SEED)
-    pool = pool.set_index("group_id").loc[order].reset_index()
-    for old in (FOLDER / "to_do").glob("batch_*.xlsx"):
-        old.unlink()
-    first = len(list((FOLDER / "done").glob("batch_*.xlsx"))) + 1
-    for i in range(0, len(pool), SHEET_SIZE):
-        name = f"batch_{first + i // SHEET_SIZE:03d}.xlsx"
-        write_sheet(pool.iloc[i:i + SHEET_SIZE], FOLDER / "to_do" / name, COLUMNS)
-    table = pd.crosstab(pool["suggested_language"], pool["suggested_label"])
+    kind = rows["source_type"].where(rows["source_type"] == "synthetic", "real")
+    table = pd.crosstab([kind.rename("messages"), rows["suggested_language"]], rows["suggested_label"])
     table.to_csv(config.TABLES_DIR / "labelling_pool.csv")
     print(table.to_string())
-    print(f"\n{len(pool)} messages in {-(-len(pool) // SHEET_SIZE)} sheets")
+    print(f"\n{len(new)} new messages, {rows['sheet'].nunique()} sheets in total")
 
 
 def read_done():

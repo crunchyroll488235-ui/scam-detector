@@ -16,11 +16,12 @@ import zipfile
 import pandas as pd
 
 from src import config
+from src.mask_pii import mask
 
 ACCESS_DATE = "2026-12-25"
 VOLUNTEER_DIR = config.RAW_DIR / "volunteers"
 
-# status: "use" = real messages, "ask" = needs the student's approval, "no" = rejected
+# status: "use" = real messages, "train_only" = synthetic, approved by the student for training only, "no" = rejected
 SOURCES = [
     dict(key="uci", name="UCI SMS Spam Collection", status="use", source_type="public", licence="CC BY 4.0",
          url="https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
@@ -34,13 +35,13 @@ SOURCES = [
          file="smishtank/analysisdataset.csv", text="MainText", label="Message Categories",
          sha256="55dd9a19d48b51a86acd35b97cfa50f77453488434498521ce1f6ba5d52bef15",
          notes="Suspicious SMS submitted by the public, mostly American. Use for training, do not republish the text."),
-    dict(key="zenodo", name="Roman Urdu Phishing SMS Dataset (Siddiq)", status="ask", source_type="synthetic",
+    dict(key="zenodo", name="Roman Urdu Phishing SMS Dataset (Siddiq)", status="train_only", source_type="synthetic",
          licence="CC BY 4.0", url="https://zenodo.org/records/21810885",
          download="https://zenodo.org/api/records/21810885/files/phishing_dataset_1000.xlsx/content",
          file="zenodo_21810885/phishing_dataset_1000.xlsx", text="Raw_text", label="Labels",
          sha256="3b5bd433e772943271021d4c46dcee34deb91e524a72be559780b3b488dd9319",
          notes="Its description mentions template IDs, so messages were built from templates. Treated as synthetic."),
-    dict(key="rizwan", name="Roman Urdu Scam SMS Synthetic Dataset", status="ask", source_type="synthetic",
+    dict(key="rizwan", name="Roman Urdu Scam SMS Synthetic Dataset", status="train_only", source_type="synthetic",
          licence="CC BY 4.0", url="https://www.kaggle.com/datasets/rizz01107/roman-urdu-scam-sms-synthetic-dataset",
          download="https://www.kaggle.com/api/v1/datasets/download/rizz01107/roman-urdu-scam-sms-synthetic-dataset", zipped=True,
          file="kaggle_roman-urdu-scam-sms-synthetic-dataset/roman_urdu_scam_sms.csv", text="text", label="label",
@@ -148,6 +149,13 @@ def rough_key(text):
     return re.sub(r"[^a-z\u0600-\u06FF]+", " ", text.lower()).strip()
 
 
+def make_ids(data):
+    """Public files never change, so rows are numbered. Volunteer files keep arriving, so their id comes from the text."""
+    number = (data.groupby("source").cumcount() + 1).astype(str).str.zfill(5)
+    from_text = data["text"].map(lambda t: hashlib.sha256(mask(t).encode()).hexdigest()[:10])
+    return data["source"] + "-" + number.where(data["source_type"] != "volunteer", from_text)
+
+
 def main():
     audit, collected = [], []
     for source in SOURCES:
@@ -158,7 +166,7 @@ def main():
                           urdu_script_rows=int((table["text"].map(script) == "urdu_script").sum()),
                           chatbot_leftovers=int(table["text"].str.contains(
                               r"unique variations of|as an AI language", case=False).sum())))
-        if source["status"] == "use":
+        if source["status"] != "no":
             collected.append(table.assign(source=source["key"], source_type=source["source_type"], channel="sms"))
 
     volunteers = read_volunteers()
@@ -170,8 +178,7 @@ def main():
 
     data = pd.concat(collected, ignore_index=True)
     data["channel"] = data["channel"].where(data["channel"].isin(["sms", "whatsapp", "email"]), "unknown")
-    number = data.groupby("source").cumcount() + 1
-    data.insert(0, "id", data["source"] + "-" + number.astype(str).str.zfill(5))
+    data.insert(0, "id", make_ids(data))
     config.INTERIM_DIR.mkdir(parents=True, exist_ok=True)
     data.to_csv(config.INTERIM_DIR / "collected.csv", index=False)
 

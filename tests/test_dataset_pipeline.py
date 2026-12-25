@@ -20,6 +20,7 @@ def folders(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "INTERIM_DIR", tmp_path)
     monkeypatch.setattr(config, "TABLES_DIR", tmp_path)
     monkeypatch.setattr(label, "FOLDER", tmp_path / "labelling")
+    monkeypatch.setattr(label, "REGISTER", tmp_path / "label_sheets.csv")
     rows = pd.DataFrame(TOY, columns=["text", "source_label"])
     rows["source"], rows["source_type"], rows["channel"] = "toy", "public", "sms"
     rows.insert(0, "id", [f"toy-{i}" for i in range(len(rows))])
@@ -122,3 +123,41 @@ def test_volunteer_files_are_read(tmp_path, monkeypatch):
     assert table.set_index("text")["source_label"].to_dict() == {
         "pehla": "scam", "one": "scam", "two": "scam", "three": "legitimate"}
     assert table.set_index("text").loc["one", "channel"] == "whatsapp"
+
+
+def toy_pool(names, source="volunteers", source_type="volunteer", group=None):
+    return pd.DataFrame([dict(id=n, text=f"message {n}", source_label="scam", source=source, source_type=source_type,
+                              channel="sms", group_id=group or f"g-{n}") for n in names])
+
+
+def sheet_ids(folder):
+    paths = sorted((folder / "labelling" / "to_do").glob("*.xlsx"))
+    return {p.stem: label.read_sheet(p)["id"].tolist() for p in paths}
+
+
+def test_new_messages_never_change_sheets_already_sent(folders):
+    toy_pool("abc").to_csv(folders / "pool.csv", index=False)
+    label.make()
+    before = sheet_ids(folders)
+    toy_pool("xyabc").to_csv(folders / "pool.csv", index=False)      # two new messages arrive, listed first
+    label.make()
+    after = sheet_ids(folders)
+    assert after["batch_001"] == before["batch_001"]
+    assert sorted(after["batch_002"]) == ["x", "y"]
+
+
+def test_only_a_few_copies_of_each_synthetic_pattern(folders):
+    pool = pd.concat([toy_pool("abcdefgh", "zenodo", "synthetic", "same"), toy_pool("stuvwxyz", group="real")])
+    pool.to_csv(folders / "pool.csv", index=False)
+    label.make()
+    ids = sheet_ids(folders)["batch_001"]
+    assert len(set(ids) & set("abcdefgh")) == label.SYNTHETIC_COPIES
+    assert len(set(ids) & set("stuvwxyz")) == 8
+    label.make()                                                    # a second run must not add anything
+    assert list(sheet_ids(folders)) == ["batch_001"]
+
+
+def test_volunteer_id_stays_the_same_when_more_files_arrive():
+    one = pd.DataFrame(dict(text=["b"], source="volunteers", source_type="volunteer"))
+    two = pd.DataFrame(dict(text=["a", "b"], source="volunteers", source_type="volunteer"))
+    assert collect.make_ids(one).iloc[0] == collect.make_ids(two).iloc[1]

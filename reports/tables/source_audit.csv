@@ -1,8 +1,8 @@
 source,status,source_type,rows,unique_ignoring_numbers,urdu_script_rows,chatbot_leftovers
 UCI SMS Spam Collection,use,public,5574,5087,0,0
 Smishtank Dataset I,use,public,1062,1041,0,0
-Roman Urdu Phishing SMS Dataset (Siddiq),ask,synthetic,1000,502,0,0
-Roman Urdu Scam SMS Synthetic Dataset,ask,synthetic,2400,164,0,0
+Roman Urdu Phishing SMS Dataset (Siddiq),train_only,synthetic,1000,502,0,0
+Roman Urdu Scam SMS Synthetic Dataset,train_only,synthetic,2400,164,0,0
 Urdu Smishing Detector examples,no,synthetic,220,185,20,0
 Pakistan SMS Classification Dataset,no,synthetic,4895,4676,0,1
 Roman Urdu Easypaisa Smishing Dataset,no,synthetic,160,111,0,0

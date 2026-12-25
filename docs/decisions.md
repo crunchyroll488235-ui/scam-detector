@@ -23,10 +23,14 @@ One line each: what was decided and why.
 | D17 | 1 | Label only 1,700 random normal messages from UCI | English would otherwise crowd out the other languages |
 | D18 | 1 | Exclude sexually explicit messages | The proposal promises to remove irrelevant content, and they do not suit this app |
 | D19 | 1 | Names are marked by the labeller, not found by code | No simple pattern finds names reliably |
+| D20 | 1 | Use volunteers, author requests and synthetic messages. Synthetic ones go in training only | Student approved (Q6) |
+| D21 | 1 | Approved synthetic sources: Siddiq (Zenodo) and Rizwan (Kaggle), both CC BY 4.0. Nothing else without asking | Keeps the approval specific. Neither has Urdu script |
+| D22 | 1 | Keep at most 5 near-copies of each synthetic pattern | 3,400 rows hold only 37 patterns (`reports/tables/pool_by_source.csv`), which would otherwise dominate |
+| D23 | 1 | Record every message's sheet in `data/label_sheets.csv` (ids only, no text) | New messages never change sheets already sent |
+| D24 | 1 | In Phase 2, any group that contains a synthetic message goes to training as a whole | Validation and test stay fully real |
 
 ## Waiting for the student's answer
 
 | # | Question | Suggested answer |
 |---|---|---|
 | Q5 | The GitHub repository is public. May the finished, masked dataset be published there? | No for Smishtank text, which has no stated licence. Decide on the rest when the dataset is ready |
-| Q6 | How should the shortage of Urdu and Roman Urdu messages be handled? | Volunteers and author requests first. Synthetic messages in training only, as a supplement |
