@@ -161,3 +161,21 @@ def test_volunteer_id_stays_the_same_when_more_files_arrive():
     one = pd.DataFrame(dict(text=["b"], source="volunteers", source_type="volunteer"))
     two = pd.DataFrame(dict(text=["a", "b"], source="volunteers", source_type="volunteer"))
     assert collect.make_ids(one).iloc[0] == collect.make_ids(two).iloc[1]
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Call [PHONE] now", "Call <PHONE> now"),
+    ("call [phone number] or [ Mobile ]", "call <PHONE> or <PHONE>"),
+    ("Dear [NAME], [OTP] bhejein", "Dear <NAME>, <CODE> bhejein"),
+    ("اپنا [CNIC] بھیجیں، [ACCOUNT] بند ہے", "اپنا <CNIC> بھیجیں، <ACCOUNT> بند ہے"),
+    ("Send your CNIC and code (OTP)", "Send your CNIC and code (OTP)"),        # ordinary words stay
+    ("[Urgent] reply", "[Urgent] reply"),
+])
+def test_bracket_words_from_volunteers_become_placeholders(text, expected):
+    assert dedupe.mask(dedupe.clean_source_marks(text)) == expected
+
+
+def test_bracket_word_and_real_number_give_the_same_clean_text():
+    """A volunteer's [PHONE] must look to the model exactly like a number the app sees."""
+    from src.preprocess import preprocess
+    assert preprocess(dedupe.clean_source_marks("Call [PHONE] now")) == preprocess("Call 0300 0000000 now")

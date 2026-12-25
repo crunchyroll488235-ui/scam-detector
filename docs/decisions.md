@@ -51,6 +51,7 @@ One line each: what was decided and why.
 | D45 | 4 | Python exports its masking and cleaning patterns to the app (`src/export.py`) | Nothing is typed twice, and a test fails if the app's copy is out of date |
 | D46 | 2 | Language scores are whole numbers | Python and Kotlin add decimals slightly differently, which gave 1 different answer in 30,193 texts |
 | D47 | 5 | History database version 2 stores the mixed-language flag, with an automatic upgrade | Messages saved by the first test app are kept |
+| D48 | 1 | Volunteers write `[PHONE]`, `[NAME]` and similar words instead of `XXX` | Student approved. Just as private, and it keeps the clue that a scam contained a number or code |
 
 ## Waiting for the student's answer
 

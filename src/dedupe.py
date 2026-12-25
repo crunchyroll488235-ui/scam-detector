@@ -23,6 +23,12 @@ SIMILARITY = 0.8       # messages at least this similar share one group_id
 OLD_QUOTES = str.maketrans({"\x91": "'", "\x92": "'", "\x93": '"', "\x94": '"', "\x96": "-", "\ufffd": None})
 
 
+# Words volunteers write instead of private details, as the form asks. People also write close variants.
+BRACKET_WORDS = {"NAME": "<NAME>", "PHONE": "<PHONE>", "NUMBER": "<PHONE>", "MOBILE": "<PHONE>", "CNIC": "<CNIC>",
+                 "ACCOUNT": "<ACCOUNT>", "CARD": "<ACCOUNT>", "CODE": "<CODE>", "OTP": "<CODE>", "PIN": "<CODE>"}
+BRACKETS = re.compile(r"\[ *(" + "|".join(BRACKET_WORDS) + r")(?: (?:NUMBER|NO|CODE))? *\]", re.IGNORECASE)
+
+
 def clean_source_marks(text):
     """Undo marks left by a dataset's authors, so the model cannot learn which dataset a message is from.
 
@@ -30,6 +36,7 @@ def clean_source_marks(text):
     """
     text = html.unescape(text).translate(OLD_QUOTES)
     text = re.sub(r"<(?:#|DECIMAL|TIME)>", "<NUMBER>", text)
+    text = BRACKETS.sub(lambda match: BRACKET_WORDS[match.group(1).upper()], text)
     return re.sub(r"\s+", " ", text).strip()
 
 

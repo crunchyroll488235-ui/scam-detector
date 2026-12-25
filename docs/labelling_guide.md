@@ -72,7 +72,7 @@ Set `is_mixed` to `yes` when the message has a **phrase of two or more words** f
 
 ## 6. Personal details
 
-Phones, links, amounts, CNICs, accounts, emails and codes are already replaced. **Names are not.**
+Phones, links, amounts, CNICs, accounts, emails and codes are already replaced. Volunteers may have done this by hand, so check that nothing private is left. **Names are not.**
 Type every private person's name and every home address you see in `names_to_hide`, separated by commas. Do not list companies, banks, public programmes or TV shows.
 If you see any other personal detail, write it in `notes`.
 
