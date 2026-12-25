@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- To be checked by a fluent Urdu reader. -->
+<resources>
+    <string name="app_name">اسکیم ڈیٹیکٹر</string>
+    <string name="home">ہوم</string>
+    <string name="history">ہسٹری</string>
+    <string name="settings">سیٹنگز</string>
+    <string name="result">نتیجہ</string>
+
+    <string name="home_title">پیغام چیک کریں</string>
+    <string name="home_hint">پیغام لکھیں یا پیسٹ کریں</string>
+    <string name="home_help">ایس ایم ایس، واٹس ایپ یا ای میل کا متن استعمال کریں، انگریزی، اردو یا رومن اردو میں۔</string>
+    <string name="paste">پیسٹ</string>
+    <string name="check">چیک کریں</string>
+    <string name="recent">حالیہ</string>
+    <string name="just_now">ابھی</string>
+    <string name="nothing_to_paste">آپ نے ابھی کوئی متن کاپی نہیں کیا</string>
+    <string name="error_empty">پہلے پیغام لکھیں یا پیسٹ کریں</string>
+    <string name="error_no_words">اس پیغام میں چیک کرنے کے لیے کوئی لفظ نہیں</string>
+    <string name="error_too_long">یہ پیغام بہت لمبا ہے۔ صرف اہم حصہ پیسٹ کریں، زیادہ سے زیادہ %1$d حروف</string>
+
+    <string name="verdict_scam">غالباً فراڈ ہے</string>
+    <string name="verdict_scam_text">جواب نہ دیں، کال نہ کریں، لنک نہ کھولیں اور پیسے نہ بھیجیں۔</string>
+    <string name="verdict_legitimate">فراڈ نہیں ملا</string>
+    <string name="verdict_legitimate_text">ایپ غلط ہو سکتی ہے۔ اپنا پن، پاس ورڈ یا او ٹی پی کسی کو نہ دیں، چاہے کوئی بھی مانگے۔</string>
+    <string name="verdict_unsure">یقین نہیں، احتیاط کریں</string>
+    <string name="verdict_unsure_text">کچھ بھی کرنے سے پہلے خود اس شخص یا کمپنی سے تصدیق کریں۔</string>
+    <string name="verdict_no_model">ابھی چیک نہیں ہوا</string>
+    <string name="verdict_no_model_text">اس آزمائشی ورژن میں فراڈ پہچاننے والا ماڈل نہیں ہے، اس لیے یہ پیغامات کے بارے میں فیصلہ نہیں کر سکتا۔</string>
+    <string name="your_message">آپ کا پیغام</string>
+    <string name="stay_safe">محفوظ رہیں</string>
+    <string name="advice">• او ٹی پی، پن، پاس ورڈ یا شناختی کارڈ نمبر کسی کو نہ دیں۔\n• انجان لوگوں کے بھیجے ہوئے لنک نہ کھولیں۔\n• بینک کو اسی نمبر پر کال کریں جو آپ کے کارڈ پر لکھا ہے۔\n• اصلی انعام کے لیے پہلے پیسے نہیں مانگے جاتے۔</string>
+    <string name="not_saved">محفوظ نہیں ہوا، کیونکہ ہسٹری بند ہے۔</string>
+    <string name="delete">ہسٹری سے مٹائیں</string>
+
+    <string name="search_history">پیغامات تلاش کریں</string>
+    <string name="filter_all">سب</string>
+    <string name="filter_scam">فراڈ</string>
+    <string name="filter_unsure">غیر یقینی</string>
+    <string name="filter_legitimate">فراڈ نہیں ملا</string>
+    <string name="history_empty">آپ کے چیک کیے ہوئے پیغامات یہاں نظر آئیں گے۔</string>
+    <string name="history_no_match">کوئی پیغام نہیں ملا۔</string>
+    <string name="message_deleted">پیغام مٹا دیا گیا</string>
+    <string name="undo">واپس لائیں</string>
+    <string name="delete_all">سب مٹائیں</string>
+    <string name="delete_all_title">ساری ہسٹری مٹا دیں؟</string>
+    <string name="delete_all_text">چیک کیے ہوئے تمام پیغامات اس فون سے مٹ جائیں گے۔ یہ واپس نہیں آ سکتے۔</string>
+    <string name="cancel">منسوخ</string>
+    <string name="close">بند کریں</string>
+
+    <string name="setting_save_history">ہسٹری محفوظ کریں</string>
+    <string name="setting_save_history_text">چیک کیے ہوئے پیغامات اسی فون میں رکھیں۔ اسے بند کرنے سے پرانے پیغامات نہیں مٹتے۔</string>
+    <string name="setting_notifications">فراڈ کی اطلاعات</string>
+    <string name="setting_sms">آنے والے ایس ایم ایس چیک کریں</string>
+    <string name="setting_later">فراڈ پہچاننے والا ماڈل شامل ہونے تک دستیاب نہیں</string>
+    <string name="setting_language">ایپ کی زبان</string>
+    <string name="language_phone">فون کی زبان</string>
+    <string name="setting_privacy">رازداری</string>
+    <string name="privacy_text">سب کچھ اسی فون میں رہتا ہے۔\n\n• ایپ کے پاس انٹرنیٹ کی اجازت نہیں، اس لیے یہ آپ کے پیغامات کہیں نہیں بھیج سکتی۔\n• ہسٹری صرف اسی فون میں رہتی ہے اور کلاؤڈ بیک اپ میں شامل نہیں ہوتی۔\n• آپ کسی بھی وقت ایک یا سب پیغامات مٹا سکتے ہیں، یا ہسٹری بند کر سکتے ہیں۔</string>
+    <string name="setting_about">ایپ کے بارے میں</string>
+    <string name="about_text">ورژن %1$s\n\nفائنل ایئر پروجیکٹ: طیب رزاق، بی ایس کمپیوٹر سائنس، گورنمنٹ کالج یونیورسٹی فیصل آباد، سب کیمپس سمندری۔\nنگران: ثنا اعظم۔</string>
+
+    <string name="welcome">فراڈ پیغامات پہچانیں</string>
+    <string name="does_title">یہ کیا کرتی ہے</string>
+    <string name="does_text">انگریزی، اردو یا رومن اردو میں پیغام پیسٹ کریں۔ یہ ایپ فراڈ جیسے پیغام سے خبردار کرنے کے لیے بنائی جا رہی ہے۔ یہ آزمائشی ورژن ابھی فیصلہ نہیں کر سکتا۔</string>
+    <string name="cannot_title">یہ کیا نہیں کر سکتی</string>
+    <string name="cannot_text">یہ غلط ہو سکتی ہے، اس لیے کبھی وعدہ نہیں کرتی کہ پیغام محفوظ ہے۔ یہ واٹس ایپ یا ای میل خود نہیں پڑھ سکتی۔</string>
+    <string name="promise_title">آپ کی رازداری</string>
+    <string name="promise_text">آپ کے پیغامات اسی فون میں رہتے ہیں۔ ایپ کے پاس انٹرنیٹ کی اجازت نہیں۔ ہسٹری فون میں محفوظ ہوتی ہے اور آپ اسے سیٹنگز میں بند کر سکتے ہیں۔</string>
+    <string name="start">شروع کریں</string>
+</resources>

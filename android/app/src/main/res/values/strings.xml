@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Scam Detector</string>
+    <string name="home">Home</string>
+    <string name="history">History</string>
+    <string name="settings">Settings</string>
+    <string name="result">Result</string>
+
+    <!-- Home -->
+    <string name="home_title">Check a message</string>
+    <string name="home_hint">Type or paste a message</string>
+    <string name="home_help">Use text from SMS, WhatsApp or email, in English, Urdu or Roman Urdu.</string>
+    <string name="paste">Paste</string>
+    <string name="check">Check</string>
+    <string name="recent">Recent</string>
+    <string name="just_now">Just now</string>
+    <string name="nothing_to_paste">You have not copied any text yet</string>
+    <string name="error_empty">Type or paste a message first</string>
+    <string name="error_no_words">This message has no words to check</string>
+    <string name="error_too_long">This is too long. Paste the most important part, up to %1$d characters</string>
+
+    <!-- Result -->
+    <string name="verdict_scam">Likely a scam</string>
+    <string name="verdict_scam_text">Do not reply, call, open links or send money.</string>
+    <string name="verdict_legitimate">No scam found</string>
+    <string name="verdict_legitimate_text">The app can be wrong. Never share a PIN, password or OTP, whoever asks.</string>
+    <string name="verdict_unsure">Unsure, be careful</string>
+    <string name="verdict_unsure_text">Check with the person or company yourself before you do anything.</string>
+    <string name="verdict_no_model">Not checked yet</string>
+    <string name="verdict_no_model_text">This test version has no scam model, so it cannot judge messages.</string>
+    <string name="your_message">Your message</string>
+    <string name="stay_safe">Stay safe</string>
+    <string name="advice">• Never share an OTP, PIN, password or CNIC number.\n• Do not open links from people you do not know.\n• Call your bank on the number printed on your card.\n• A real prize never asks you to pay first.</string>
+    <string name="not_saved">Not saved, because history is off.</string>
+    <string name="delete">Delete from history</string>
+
+    <!-- History -->
+    <string name="search_history">Search messages</string>
+    <string name="filter_all">All</string>
+    <string name="filter_scam">Scam</string>
+    <string name="filter_unsure">Unsure</string>
+    <string name="filter_legitimate">No scam found</string>
+    <string name="history_empty">Messages you check will appear here.</string>
+    <string name="history_no_match">No messages match.</string>
+    <string name="message_deleted">Message deleted</string>
+    <string name="undo">Undo</string>
+    <string name="delete_all">Delete all</string>
+    <string name="delete_all_title">Delete all history?</string>
+    <string name="delete_all_text">All checked messages will be removed from this phone. You cannot undo this.</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+
+    <!-- Settings -->
+    <string name="setting_save_history">Save history</string>
+    <string name="setting_save_history_text">Keep checked messages on this phone. Turning this off does not delete old ones.</string>
+    <string name="setting_notifications">Scam notifications</string>
+    <string name="setting_sms">Check incoming SMS</string>
+    <string name="setting_later">Not available until the scam model is added</string>
+    <string name="setting_language">App language</string>
+    <string name="language_phone">Same as phone</string>
+    <string name="setting_privacy">Privacy</string>
+    <string name="privacy_text">Everything stays on this phone.\n\n• The app has no internet permission, so it cannot send your messages anywhere.\n• History is kept only on this phone and is left out of cloud backups.\n• You can delete one message or all of them at any time, or turn history off.</string>
+    <string name="setting_about">About</string>
+    <string name="about_text">Version %1$s\n\nFinal year project by Tayyab Razzaq, BS Computer Science, Government College University Faisalabad, Sub-campus Samundri.\nSupervisor: Sana Azam.</string>
+
+    <!-- Onboarding -->
+    <string name="welcome">Spot scam messages</string>
+    <string name="does_title">What it does</string>
+    <string name="does_text">Paste a message in English, Urdu or Roman Urdu. The app is being built to warn you if it looks like a scam. This test version cannot judge messages yet.</string>
+    <string name="cannot_title">What it cannot do</string>
+    <string name="cannot_text">It can be wrong, so it never promises that a message is safe. It cannot read WhatsApp or email by itself.</string>
+    <string name="promise_title">Your privacy</string>
+    <string name="promise_text">Your messages stay on this phone. The app has no internet permission. History is saved on the phone, and you can turn it off in Settings.</string>
+    <string name="start">Get started</string>
+</resources>
