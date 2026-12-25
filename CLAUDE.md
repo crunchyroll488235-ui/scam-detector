@@ -11,7 +11,7 @@ The proposal is the scope contract. Ask before adding or dropping anything.
 1. Never invent data, metrics, survey answers, test results, screenshots or citations. Every thesis number comes from a file produced by code here.
 2. Report weak results honestly. Treat accuracy above about 98% as a possible leak and investigate.
 3. Say what was not verified, and give exact steps to check it.
-4. Mask phone numbers, CNICs, accounts, cards, emails, OTPs and names before a message enters the final dataset. Never commit raw messages.
+4. Mask phone numbers, CNICs, accounts, cards, emails, OTPs and names before a message enters the final dataset. Never commit raw messages. The GitHub repository is public: do not push `data/processed/dataset.csv` until the student approves (Q5 in `docs/decisions.md`).
 5. Record URL, licence and access date for every source in `data/sources.csv`. Do not scrape sites that prohibit it.
 6. Fixed seed (`src/config.py`), pinned versions, one command per stage.
 7. Keep code simple enough for the student to defend. The student knows basic Python and is new to Kotlin, so explain in plain language.

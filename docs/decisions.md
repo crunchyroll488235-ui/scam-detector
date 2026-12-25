@@ -20,3 +20,4 @@ One line each: what was decided and why.
 | Q2 | The proposal covers SMS, WhatsApp and email. Should the dataset record where each message came from? | Yes: add a `channel` column (`sms`, `whatsapp`, `email`, `unknown`) |
 | Q3 | The proposal gives no split of the 10,000 by language. What is the minimum per language? | 700 real scam and 700 real legitimate messages in each language |
 | Q4 | May the app use Room, Android's standard library on top of SQLite? | Yes: less code, and queries are checked when the app is built |
+| Q5 | The GitHub repository is public. May the finished, masked dataset be published there? | Decide in Phase 1, after checking each source's licence and the volunteers' consent. Until then, do not push `dataset.csv` |
