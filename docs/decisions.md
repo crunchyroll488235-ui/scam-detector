@@ -44,6 +44,10 @@ One line each: what was decided and why.
 | D38 | 5 | Limit messages to 5,000 characters | Keeps checks fast. The app asks the user to paste the important part |
 | D39 | 5 | "No scam found" instead of "Legitimate" or "Safe" | The brief says never to describe a message as guaranteed safe |
 | D40 | 5 | Test the app with Robolectric, which runs Android code on a computer | The build machine cannot run an emulator. A real phone test is still needed |
+| D41 | 5 | Warning-sign rules live in one JSON file, read by both the app and Python | They cannot drift apart, and the same rules serve as the keyword baseline in Phase 3 |
+| D42 | 5 | Rules were tuned on messages with an odd last digit in their id and measured on the rest | Keeps the reported rates honest. The Phase 3 baseline must still be described as written after reading part of the data |
+| D43 | 5 | Signs appear under "Things to notice" and never change the result | The brief says they must not override the model |
+| D44 | 5 | Signs are found again each time a message is opened, not stored | Old messages benefit from better rules, and less is kept on the phone |
 
 ## Waiting for the student's answer
 

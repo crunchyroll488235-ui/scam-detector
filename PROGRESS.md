@@ -14,7 +14,8 @@ Last updated: 25 December 2026
 
 - Phase 2, started early with the student's approval: `src/preprocess.py`, `src/language.py`, tests, `notebooks/02_preprocessing.ipynb`
 
-- Phase 5, started early with the student's approval: Home, Result, History, Settings and onboarding in `android/`, in English and Urdu, with 25 tests. There is no model yet, so results say "Not checked yet"
+- Phase 5, started early with the student's approval: Home, Result, History, Settings and onboarding in `android/`, in English and Urdu, with 30 tests. There is no model yet, so results say "Not checked yet"
+- Warning signs in three languages (`WarningSigns.kt`, `src/warning_signs.py`), identical in Kotlin and Python on 6,685 messages
 
 ### Next
 - Student: volunteer form, author emails, labelling, second labeller
