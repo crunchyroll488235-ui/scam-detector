@@ -51,29 +51,29 @@ Status values: **Not started**, **In progress**, **Met** (with a link to the evi
 
 | ID | Promise | Proposal | Where it will be met | Status |
 |---|---|---|---|---|
-| R28 | Check a message by typing or pasting it | Obj 3, 5.7 | Phase 5: Home screen | Not started |
-| R29 | Show Scam or Legitimate | 5.7, Out 5 | Phase 5: Result screen | Not started |
+| R28 | Check a message by typing or pasting it | Obj 3, 5.7 | Phase 5: Home screen, `MainFlowTest` | In progress. Works, phone test needed |
+| R29 | Show Scam or Legitimate | 5.7, Out 5 | Phase 5: Result screen | In progress. Waits for the model |
 | R30 | Support English, Urdu and Roman Urdu messages | 5.7 | Phase 5: Result screen, parity tests | Not started |
 | R31 | Show the scam category | 5.7 | Phase 5: Result screen | Not started |
 | R32 | Show suspicious indicators | Obj 3, 5.7 | Phase 5: indicator rules, highlighting | Not started |
 | R33 | Scam warnings and warning notifications | Obj 3, 5.7, Out 5 | Phase 5: Result screen, notification | Not started |
-| R34 | History of analysed messages | Obj 3, 5.7, Out 6 | Phase 5: History screen, SQLite | Not started |
-| R35 | Basic settings | Obj 3, 5.7 | Phase 5: Settings screen | Not started |
-| R36 | Privacy controls | Obj 3, 5.7 | Phase 5: save-history switch, delete, no `INTERNET` permission | Not started |
+| R34 | History of analysed messages | Obj 3, 5.7, Out 6 | Phase 5: History screen, `HistoryTest` | In progress. Works, phone test needed |
+| R35 | Basic settings | Obj 3, 5.7 | Phase 5: Settings screen | In progress |
+| R36 | Privacy controls | Obj 3, 5.7 | Phase 5: save-history switch, delete, no `INTERNET` permission (`PrivacyTest`) | In progress. Works, phone test needed |
 | R37 | Explore incoming SMS monitoring, subject to Android permissions and SMS-handler requirements | 5.7 | Phase 5: opt-in receiver and a written finding | Not started |
 | R38 | Simple, user-friendly interface | Obj 3 | Phase 5: UI tests and manual test sheet | Not started |
-| R39 | Help users identify scams and improve awareness | 7 | Phase 5: advice text and onboarding | Not started |
+| R39 | Help users identify scams and improve awareness | 7 | Phase 5: advice text and onboarding | In progress |
 
 ## Tools and process
 
 | ID | Promise | Proposal | Where it will be met | Status |
 |---|---|---|---|---|
-| R40 | Kotlin and Android SDK with XML layouts | 6 | Phase 5: `android/` | Not started |
+| R40 | Kotlin and Android SDK with XML layouts | 6 | Phase 5: `android/` | In progress |
 | R41 | Python, Pandas, NumPy and Scikit-learn | 6 | Phase 0: `requirements.txt`, `tests/test_environment.py`. Used in Phases 1 to 4 | In progress |
 | R42 | NLTK for text preprocessing and tokenization | 6 | Phase 2: `notebooks/02_preprocessing.ipynb` | In progress |
 | R43 | Matplotlib and Seaborn for charts | 6 | Phases 1 and 3: `reports/figures/` | Not started |
 | R44 | On-device model through ONNX Runtime, or directly in Kotlin | 6 | Phase 4 | Not started |
-| R45 | SQLite for message history | 6 | Phase 5 | Not started |
+| R45 | SQLite for message history | 6 | Phase 5: Room, `HistoryTest` | Met |
 | R46 | Jupyter Notebook, Visual Studio Code and Android Studio as development tools | 6 | Phase 0: `docs/setup.md`. Phases 1 to 5 | In progress |
 | R47 | The ten workflow steps in Figure 1, in order | 5.8 | Phases 1 to 5 (table below) | Not started |
 

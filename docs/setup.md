@@ -59,3 +59,10 @@ The last line of the output should say `passed`, with no failures.
 1. Open Android Studio and accept the standard setup. It downloads the Android SDK.
 2. For an emulator: **Tools > Device Manager > Create device**, then choose a phone.
 3. For your own phone: in **Settings > About phone**, tap **Build number** seven times. Then turn on **USB debugging** in **Developer options** and connect the cable.
+
+## 4. Run the app
+
+1. Update Android Studio to the newest version.
+2. Choose **Open** and pick the `android` folder, not the whole project. The first sync downloads libraries and takes a while.
+3. Choose your phone or emulator at the top, then press **Run**.
+4. Go through `docs/app_test_sheet.md`.

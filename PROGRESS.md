@@ -14,6 +14,8 @@ Last updated: 25 December 2026
 
 - Phase 2, started early with the student's approval: `src/preprocess.py`, `src/language.py`, tests, `notebooks/02_preprocessing.ipynb`
 
+- Phase 5, started early with the student's approval: Home, Result, History, Settings and onboarding in `android/`, in English and Urdu, with 25 tests. There is no model yet, so results say "Not checked yet"
+
 ### Next
 - Student: volunteer form, author emails, labelling, second labeller
 - Then: `label read`, `build_dataset`, kappa, exploratory charts and `notebooks/01_eda`
@@ -23,4 +25,4 @@ Last updated: 25 December 2026
 - Real messages: 700 scam and 700 legitimate in each of Urdu and Roman Urdu. There are none yet
 - Answer to Q5 in `docs/decisions.md`
 - Finished sheets go in `data/interim/labelling/done/`. That folder is not in Git, so the student must keep copies
-- Android SDK is not installed on the build machine (needed in Phase 5)
+- Phone test of the app screens: `docs/app_test_sheet.md`

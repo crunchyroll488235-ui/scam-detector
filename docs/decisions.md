@@ -37,6 +37,13 @@ One line each: what was decided and why.
 | D31 | 2 | Tell English from Roman Urdu by 1,500 scored letter pieces | Best of the methods tried, small, and easy to copy to Kotlin |
 | D32 | 2 | Train the language scores on UCI Roman Urdu (reviews and comments) and UCI English SMS | Real text with a CC BY 4.0 licence. Used for language only, never as scam data |
 | D33 | 2 | Flag a message as mixed after 4 words in a row from another language | About 1% false alarms on English SMS. Chosen on the same tests it is reported on, so measure again on labelled data |
+| D34 | 5 | Start the app screens before the model exists | Student approved, including Google's SDK licence |
+| D35 | 5 | Minimum Android 7 (API 24), target Android 16 (API 36) | Google Play has required API 36 for new apps since 31 August 2026 |
+| D36 | 5 | Until the model is added, every result says "Not checked yet" | The app must never show a made-up result |
+| D37 | 5 | Turn off Android backup for the app | Otherwise message history could be copied to the cloud |
+| D38 | 5 | Limit messages to 5,000 characters | Keeps checks fast. The app asks the user to paste the important part |
+| D39 | 5 | "No scam found" instead of "Legitimate" or "Safe" | The brief says never to describe a message as guaranteed safe |
+| D40 | 5 | Test the app with Robolectric, which runs Android code on a computer | The build machine cannot run an emulator. A real phone test is still needed |
 
 ## Waiting for the student's answer
 
